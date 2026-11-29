@@ -226,6 +226,10 @@ details p{margin:6px 0 10px;line-height:1.45}
 .stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(64px,12vh,120px) 16px clamp(60px,10vh,104px);box-sizing:border-box}
 .actor{position:relative;height:100%;aspect-ratio:589/1100;max-width:100%;transition:transform .45s cubic-bezier(.3,.8,.3,1)}
 .actor.flip{transform:scaleX(-1)}
+/* On a narrow screen the full height would make the character wider than the screen; then the box
+   keeps the picture's proportions and gets shorter instead, so the cues stay on the hands. */
+.stage{container-type:size}
+@supports (height:1cqh){ .actor{height:min(100cqh, 100cqw / var(--r, .54))} }
 .actor img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 50px rgba(94,231,255,.3))}
 .actor img.bob{animation:bob var(--beat) ease-out}
 @keyframes bob{0%{transform:translateY(0)}30%{transform:translateY(-1.2%)}100%{transform:none}}
@@ -244,6 +248,15 @@ details p{margin:6px 0 10px;line-height:1.45}
 .wave svg{width:100%;height:100%;overflow:visible;animation:updown calc(var(--beat)*2) ease-in-out infinite}
 .wave path{fill:none;stroke:#F9A8FF;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #F9A8FF)}
 @keyframes updown{0%,100%{transform:translateY(-18%)}50%{transform:translateY(18%)}}
+/* saw: move the hand back and forth · tri: draw a triangle (a faint outline, the pen goes round it) */
+.saw svg{width:100%;height:100%;overflow:visible;animation:sideways var(--beat) ease-in-out infinite}
+.saw path{fill:none;stroke:#5EE7FF;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #5EE7FF)}
+@keyframes sideways{0%,100%{transform:translateX(-16%)}50%{transform:translateX(16%)}}
+.tri svg{width:100%;height:100%;overflow:visible}
+.tri path{fill:none;stroke:#F9A8FF;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.tri .ghost{opacity:.25}
+.tri .pen{stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 8px #F9A8FF);animation:draw calc(var(--beat)*3) linear infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
 /* a movement drawn as two pictures: the second lies on top and shows on every other step,
    so the hands really move. num = the digit said on that step ("six", "seven"). */
 #body2{opacity:0}
@@ -256,7 +269,7 @@ details p{margin:6px 0 10px;line-height:1.45}
 @keyframes numpop{0%{transform:scale(.5)}35%{transform:scale(1.18)}100%{transform:none}}
 .actor.enter{animation:enter .45s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes enter{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
-.play.paused .swirl svg,.play.paused .pulse i,.play.paused .wave svg{animation-play-state:paused}
+.play.paused .swirl svg,.play.paused .pulse i,.play.paused .wave svg,.play.paused .saw svg,.play.paused .tri .pen{animation-play-state:paused}
 .stage.idle .cue{opacity:0}
 .moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .moves .box{padding:12px 6px;text-align:center;border-radius:14px;font-weight:600;font-size:14.5px}
@@ -426,7 +439,7 @@ details p{margin:6px 0 10px;line-height:1.45}
   <ul class="steps">
     <li><b>Цифры и пальцы.</b> На экране цифра от 1 до 5, дети показывают столько же пальцев.</li>
     <li id="howSigns" hidden><b>Жесты.</b> Рука на экране показывает жест, дети повторяют его.</li>
-    <li><b>Разные действия.</b> Дети повторяют за персонажем, как в зеркале, а руки делают разное. Движений пять: кулак и ладонь, голова и живот, «шесть-семь», нос и ухо, круг и взмахи. В «шесть-семь» ладони смотрят вверх и по очереди идут вверх и вниз, как чаши весов. Круговая стрелка значит «веди по кругу», расходящиеся кольца значат «хлопай», ровное кольцо значит «держи руку здесь», стрелка вверх-вниз значит «маши». Когда персонаж поворачивается, руки меняются.</li>
+    <li><b>Разные действия.</b> Дети повторяют за персонажем, как в зеркале, а руки делают разное. Движений девять: кулак и ладонь, голова и живот, «шесть-семь», капитан, нос и ухо, класс и окей, круг и взмахи, молоток и пила, круг и треугольник. В «шесть-семь» ладони смотрят вверх и по очереди идут вверх и вниз, как чаши весов. Круговая стрелка значит «веди по кругу», треугольник значит «рисуй треугольник», расходящиеся кольца значат «хлопай», ровное кольцо значит «держи руку здесь», стрелка вверх-вниз значит «маши» или «стучи молотком», стрелка вправо-влево значит «пили». Когда персонаж поворачивается, руки меняются.</li>
     <li><b>Смешанная разминка.</b> Упражнения идут по очереди.</li>
     <li><b>Уровень и скорость.</b> Уровень задаёт, что показывать, а скорость задаёт, как часто это меняется. Любой уровень можно запустить на любой из четырёх скоростей.</li>
   </ul>
@@ -565,8 +578,8 @@ details p{margin:6px 0 10px;line-height:1.45}
   // signs: how many gestures are in play · turns: how the character changes hands
   const LEVELS = {
     easy:   { max: 3, repeat: false, hint: true,  signs: 3, turns: 'rare',   moves: 3 },
-    medium: { max: 5, repeat: false, hint: true,  signs: 5, turns: 'steady', moves: 4 },
-    hard:   { max: 5, repeat: true,  hint: false, signs: 6, turns: 'random', moves: 5 }
+    medium: { max: 5, repeat: false, hint: true,  signs: 5, turns: 'steady', moves: 6 },
+    hard:   { max: 5, repeat: true,  hint: false, signs: 6, turns: 'random', moves: 9 }
   };
   // Movements for "Разные действия", easiest first. A level uses the first few of them.
   // cues: [kind, x%, y%, width%, colour, text, frame] placed on the pose picture.
@@ -582,12 +595,24 @@ details p{margin:6px 0 10px;line-height:1.45}
     // "six seven": palms up like scales, one hand goes up while the other goes down, trading on every step
     { id: 'six-seven', name: 'Шесть-семь', src: 'img/pose-67-a.webp', alt: 'img/pose-67-b.webp', ratio: '933/1100',
       cues: [['num', 9, 6, 20, '#5EE7FF', '6', 0], ['num', 91, 6, 20, '#F9A8FF', '7', 1]] },
+    // "captain": one hand salutes at the forehead, the other shows thumbs up; on the turn they swap
+    { id: 'captain', name: 'Капитан', src: 'img/pose-captain.webp', ratio: '380/654',
+      cues: [['pulse', 24, 17, 26], ['pulse', 60, 48, 24, '#F9A8FF']] },
     // one hand holds the nose, the other the ear; on the turn they swap
     { id: 'nose-ear', name: 'Нос и ухо', src: 'img/pose-nose-ear.webp', ratio: '600/1100',
       cues: [['pulse', 41, 23, 24], ['pulse', 72.5, 24, 24, '#F9A8FF']] },
+    // two different signs at once: thumbs up and the OK ring; on the turn they swap
+    { id: 'thumb-ok', name: 'Класс и окей', src: 'img/pose-thumb-ok.webp', ratio: '306/654',
+      cues: [['pulse', 33, 45, 28], ['pulse', 80, 38, 28, '#F9A8FF']] },
     // arms out: one hand draws circles, the other goes up and down
     { id: 'arms-wide', name: 'Круг и взмахи', src: 'img/pose-arms-wide.webp', ratio: '890/1100',
-      cues: [['swirl', 8.4, 56, 22], ['wave', 92.7, 56, 20]] }
+      cues: [['swirl', 8.4, 56, 22], ['wave', 92.7, 56, 20]] },
+    // the raised fist hammers up and down, the flat palm saws back and forth
+    { id: 'hammer-saw', name: 'Молоток и пила', src: 'img/pose-hammer-saw.webp', ratio: '376/654',
+      cues: [['wave', 88, 14, 24], ['saw', 48, 53, 36]] },
+    // the hardest: one hand draws a circle in the air, the other a triangle
+    { id: 'circle-tri', name: 'Круг и треугольник', src: 'img/pose-circle-tri.webp', ratio: '310/654',
+      cues: [['swirl', 19, 40, 34], ['tri', 84, 40, 34]] }
   ];
   const MOVE_SEG = 32; // beats one movement lasts before the next one comes
   // bpm: tempo of the music · hold: beats one digit or gesture stays · swap: beats between hand changes
@@ -634,8 +659,8 @@ details p{margin:6px 0 10px;line-height:1.45}
       title: 'Разные действия', hint: false,
       sub: 'Руки делают разное, дети повторяют за персонажем, как в зеркале. Когда он поворачивается, руки меняются.',
       levels: { easy: 'Три простых движения, руки меняются вдвое реже',
-                medium: 'Четыре движения, ровная смена рук',
-                hard: 'Пять движений, руки меняются неожиданно' }
+                medium: 'Шесть движений, ровная смена рук',
+                hard: 'Все девять движений, руки меняются неожиданно' }
     },
     mix: {
       title: 'Смешанная разминка', hint: true,
@@ -752,7 +777,9 @@ details p{margin:6px 0 10px;line-height:1.45}
     swirl: '<svg viewBox="0 0 100 100"><path d="M50 8A42 42 0 1 1 13.6 29"/><path d="M4 14L13.6 29 30 24"/></svg>',
     pat: '<i></i><i></i>',
     pulse: '<i></i>',
-    wave: '<svg viewBox="0 0 100 100"><path d="M50 10V90"/><path d="M30 30L50 10 70 30M30 70L50 90 70 70"/></svg>'
+    wave: '<svg viewBox="0 0 100 100"><path d="M50 10V90"/><path d="M30 30L50 10 70 30M30 70L50 90 70 70"/></svg>',
+    saw: '<svg viewBox="0 0 100 100"><path d="M10 50H90"/><path d="M30 30L10 50 30 70M70 30L90 50 70 70"/></svg>',
+    tri: '<svg viewBox="0 0 100 100"><path class="ghost" d="M50 12L90 82H10Z"/><path class="pen" pathLength="100" d="M50 12L90 82H10Z"/></svg>'
   };
   function setMove(i) {
     const m = MOVES[i];
@@ -762,6 +789,7 @@ details p{margin:6px 0 10px;line-height:1.45}
     $('actor').classList.toggle('two', !!m.alt);
     $('actor').classList.remove('b');
     $('actor').style.aspectRatio = m.ratio;
+    $('actor').style.setProperty('--r', `calc(${m.ratio})`);
     $('cues').innerHTML = m.cues.map(([type, x, y, w, colour, label, frame]) =>
       `<div class="cue ${type}${type === 'num' ? ' f' + frame : ''}" style="left:${x}%;top:${y}%;width:${w}%${colour ? `;--cc:${colour}` : ''}">${
         type === 'num' ? `<svg viewBox="0 0 100 100"><text x="50" y="52" text-anchor="middle" dominant-baseline="central">${label}</text></svg>` : CUE_INNER[type]}</div>`).join('');
