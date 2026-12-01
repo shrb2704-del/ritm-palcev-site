@@ -257,6 +257,16 @@ details p{margin:6px 0 10px;line-height:1.45}
 .arena.signs .digit-card{display:none}
 .arena.signs .hint{display:block;height:min(72vh,120vw)}
 .hint.beat{animation:nod var(--beat) ease-out}
+/* two hands: the second box shows the same pictures mirrored, so it reads as the other hand.
+   The pictures are right hands, so the plain one stands on the left and the mirrored one on the right,
+   thumbs towards each other, like a person facing the class. */
+.mirror{position:absolute;inset:0;transform:scaleX(-1)}
+.arena:not(.signs) .hint2,.arena.signs:not(.two) .hint2{display:none}
+.arena.signs.two .hint{height:min(64vh,40vw)}
+.strip b.pair{width:auto;padding:0 6px;gap:2px;display:flex;justify-content:center}
+.strip b.pair img{width:clamp(18px,2.2vw,30px);height:78%;object-fit:contain}
+.strip b.pair img + img{transform:scaleX(-1)}
+.hands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @keyframes nod{0%{transform:scale(1)}25%{transform:scale(1.035)}100%{transform:none}}
 
 /* actions: the character holds the pose, the cues show what each hand does.
@@ -356,7 +366,7 @@ details p{margin:6px 0 10px;line-height:1.45}
   .top nav{display:none}
   .top .btn{margin-left:auto;padding:0 16px}
   .levels{grid-template-columns:minmax(0,1fr)}
-  .row,.speeds,.moves{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row,.speeds,.moves,.hands{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cards{gap:10px}
   /* setup: tighter, and Start stays in view while the settings scroll */
   dialog{padding:18px;border-radius:24px;width:calc(100% - 20px);max-height:calc(100% - 20px)}
@@ -382,6 +392,9 @@ details p{margin:6px 0 10px;line-height:1.45}
   .digit{font-size:min(28vh,54vw)}
   .hint{height:min(34vh,70vw)}
   .arena.nohint .digit-card{width:min(46vh,86vw);height:min(46vh,86vw)}
+  .arena.signs.two{flex-direction:row;gap:6px}
+  .strip b.pair:nth-child(n+5){display:none}   /* four pairs fit across a phone */
+  .arena.signs.two .hint{height:min(44vh,62vw)}
   .arena.nohint .digit{font-size:min(34vh,64vw)}
 }
 /* phone held sideways: little height, so everything around the task shrinks */
@@ -393,6 +406,7 @@ details p{margin:6px 0 10px;line-height:1.45}
   .digit{font-size:min(48vh,26vw)}
   .hint{height:min(70vh,44vw)}
   .arena.signs .hint{height:min(70vh,90vw)}
+  .arena.signs.two .hint{height:min(64vh,40vw)}
   .stage{padding:38px 16px 30px}
   .dots{bottom:12px;gap:10px}
   .dots i{width:10px;height:10px}
@@ -458,7 +472,7 @@ details p{margin:6px 0 10px;line-height:1.45}
         </button>
         <button class="card" type="button" data-start="gestures" id="cardSigns" hidden>
           <span class="tile"><img id="cardSignsImg" alt=""></span>
-          <span class="txt"><b>Жесты</b><span>Повтори жест, который показывает рука</span></span>
+          <span class="txt"><b>Жесты</b><span>Жесты одной и двумя руками</span></span>
           <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
         <button class="card" type="button" data-start="actions">
@@ -482,7 +496,7 @@ details p{margin:6px 0 10px;line-height:1.45}
   <p class="sub">Разминка идёт на доске, учитель только запускает её.</p>
   <ul class="steps">
     <li><b>Цифры и пальцы.</b> На экране цифра от 1 до 5, дети показывают столько же пальцев.</li>
-    <li id="howSigns" hidden><b>Жесты.</b> Рука на экране показывает жест, дети повторяют его.</li>
+    <li id="howSigns" hidden><b>Жесты.</b> Рука на экране показывает жест, дети повторяют его. Можно одной рукой или двумя: обе одинаково, у каждой руки свой жест или «меняй руки», когда жесты перескакивают с руки на руку, как в упражнении «кулак-ладонь».</li>
     <li><b>Разные действия.</b> Дети повторяют за персонажем, как в зеркале, а руки делают разное. Движений девять: кулак и ладонь, голова и живот, «шесть-семь», капитан, нос и ухо, класс и окей, круг и взмахи, молоток и пила, круг и треугольник. В «шесть-семь» ладони смотрят вверх и по очереди идут вверх и вниз, как чаши весов. Круговая стрелка значит «веди по кругу», треугольник значит «рисуй треугольник», расходящиеся кольца значат «хлопай», ровное кольцо значит «держи руку здесь», стрелка вверх-вниз значит «маши» или «стучи молотком», стрелка вправо-влево значит «пили». Когда персонаж поворачивается, руки меняются.</li>
     <li><b>Смешанная разминка.</b> Упражнения идут по очереди.</li>
     <li><b>Уровень и скорость.</b> Уровень задаёт, что показывать, а скорость задаёт, как часто это меняется. Любой уровень можно запустить на любой из четырёх скоростей.</li>
@@ -515,6 +529,16 @@ details p{margin:6px 0 10px;line-height:1.45}
         <label class="opt"><input type="radio" name="speed" id="spSuper" value="super"><span class="box">Супер тяжело</span></label>
       </div>
       <p class="note" id="speedT"></p>
+    </fieldset>
+
+    <fieldset class="field" id="handsField" hidden>
+      <legend>Руки</legend>
+      <div class="hands">
+        <label class="opt"><input type="radio" name="hands" id="hdOne" value="one"><span class="box"><b>Одна рука</b><small>Один жест за раз</small></span></label>
+        <label class="opt"><input type="radio" name="hands" id="hdSame" value="same"><span class="box"><b>Обе одинаково</b><small>Две руки, один жест</small></span></label>
+        <label class="opt"><input type="radio" name="hands" id="hdDiff" value="diff" checked><span class="box"><b>Обе по-разному</b><small>У каждой руки свой жест</small></span></label>
+        <label class="opt"><input type="radio" name="hands" id="hdSwap" value="swap"><span class="box"><b>Меняй руки</b><small>Жесты перескакивают с руки на руку</small></span></label>
+      </div>
     </fieldset>
 
     <fieldset class="field" id="moveField" hidden>
@@ -575,6 +599,9 @@ details p{margin:6px 0 10px;line-height:1.45}
     <div class="hint" id="hintBox" aria-hidden="true">
       <img class="hand" id="handA" alt="">
       <img class="hand" id="handB" alt="">
+    </div>
+    <div class="hint hint2" id="hintBox2" aria-hidden="true">
+      <div class="mirror"><img class="hand" id="handC" alt=""><img class="hand" id="handD" alt=""></div>
     </div>
   </div>
 
@@ -694,7 +721,7 @@ details p{margin:6px 0 10px;line-height:1.45}
     },
     gestures: {
       title: 'Жесты', hint: false,
-      sub: 'На экране рука показывает жест, дети повторяют его.',
+      sub: 'На экране одна или две руки показывают жесты, дети повторяют.',
       levels: { easy: 'Три жеста: кулак, ладонь, класс',
                 medium: 'Пять жестов: добавляются колечко и коза',
                 hard: 'Шесть жестов, бывают повторы' }
@@ -724,12 +751,14 @@ details p{margin:6px 0 10px;line-height:1.45}
   const HOOK = [[2, 2, 3, 4, 4, 3, 2, 0], [0, 0, 2, 3, 2, 1, 0, 2], [3, 3, 2, 2, 3, 4, 4, 3], [4, 3, 2, 3, 2, 1, 0, 0]];
 
   // sound: the id of a track, or 'click' for the metronome
-  const cfg = { mode: 'digits', level: 'medium', speed: 'medium', sound: TRACKS[0].id, hint: true, minutes: 2, offset: 0 };
+  // hands (gestures): one · same = both hands one sign · diff = each hand its own sign · swap = the two signs trade hands
+  const cfg = { mode: 'digits', level: 'medium', speed: 'medium', sound: TRACKS[0].id, hint: true, minutes: 2, offset: 0, hands: 'diff' };
   let ctx = null, noiseBuf = null, timer = null, hideT = null, pending = [], wake = null;
   let active = false, playing = false, done = false;
   let mode = 'digits', view = 'digits', bpm = 96, hold = 2, max = 5, repeat = false, swap = 8;
   let signsN = 0, turns = 'steady', mixKinds = ['digits', 'actions'];
-  let dq = [], sq = [], count = 0, nextTime = 0, total = 0, flip = false;
+  let dq = [], sq = [], count = 0, nextTime = 0, total = 0;
+  let pq = [], swapPair = null, swapLeft = 0;   // two-hand gestures: queue of [left, right] pairs
   let turned = false, aBeat = 0, nextTurn = 0;
   let movePool = [0], moveSeg = MOVE_SEG, moveIdx = 0, shownMove = -1;
   // trackState: off (metronome) · starting · on (the track is the clock) · failed (built-in loop instead)
@@ -798,6 +827,10 @@ details p{margin:6px 0 10px;line-height:1.45}
       return { kind, digit, upcoming: dq.slice(0, 5) };
     }
     if (kind === 'gestures') {
+      if (twoHands()) {
+        const pair = local % hold === 0 ? takePair() : null;
+        return { kind, pair, upcoming: pq.slice(0, 5) };
+      }
       const sign = local % hold === 0 ? take(sq, 0, signsN - 1) : null;
       return { kind, sign, upcoming: sq.slice(0, 5) };
     }
@@ -846,6 +879,7 @@ details p{margin:6px 0 10px;line-height:1.45}
     $('stripWrap').hidden = !hands;
     $('stage').hidden = kind !== 'actions';
     $('arena').classList.toggle('signs', kind === 'gestures');
+    $('arena').classList.toggle('two', kind === 'gestures' && twoHands());
   }
   function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
@@ -860,6 +894,29 @@ details p{margin:6px 0 10px;line-height:1.45}
     }
   }
   function take(q, lo, hi) { const v = q.shift(); fill(q, lo, hi); return v; }
+
+  // Two hands. Pairs are [left, right] sign indexes, decided ahead so the strip can show what comes next.
+  const twoHands = () => cfg.hands !== 'one' && signsN > 1;
+  function newPair() {                             // two different signs of the level
+    const l = Math.floor(Math.random() * signsN);
+    let r = Math.floor(Math.random() * (signsN - 1)); if (r >= l) r++;
+    return [l, r];
+  }
+  function nextPair() {
+    if (cfg.hands === 'same') { const v = take(sq, 0, signsN - 1); return [v, v]; }
+    if (cfg.hands === 'swap') {                    // one pair trades hands on every step, then a new pair comes
+      if (!swapPair || swapLeft <= 0) { swapPair = newPair(); swapLeft = 4; }
+      else swapPair = [swapPair[1], swapPair[0]];
+      swapLeft--;
+      return swapPair.slice();
+    }
+    const last = pq[pq.length - 1];
+    let pr;
+    do { pr = newPair(); } while (last && pr[0] === last[0] && pr[1] === last[1]);
+    return pr;
+  }
+  function fillPairs() { while (pq.length < 6) pq.push(nextPair()); }
+  function takePair() { const pr = pq.shift(); fillPairs(); return pr; }
   const handSrc = (d) => `img/hand-${d}.webp`;
 
   function showDigit(d) {
@@ -873,10 +930,12 @@ details p{margin:6px 0 10px;line-height:1.45}
   }
 
   // Two stacked images cross-fade, so a change never shows an empty frame.
-  function setHand(src, wave) {
-    const a = $('handA'), b = $('handB');
-    const next = flip ? a : b, prev = flip ? b : a;
-    flip = !flip;
+  // side 'L' is the main hand box (the left one when two hands show), 'R' the mirrored one.
+  const HANDS = { L: { a: 'handA', b: 'handB', flip: false }, R: { a: 'handC', b: 'handD', flip: false } };
+  function setHand(src, wave, side = 'L') {
+    const h = HANDS[side], a = $(h.a), b = $(h.b);
+    const next = h.flip ? a : b, prev = h.flip ? b : a;
+    h.flip = !h.flip;
     prev.className = 'hand out';
     if (src == null) { next.className = 'hand out'; return; }
     next.src = src;
@@ -886,12 +945,13 @@ details p{margin:6px 0 10px;line-height:1.45}
   }
 
   // items: ready HTML for each chip, a digit or a small picture
-  function renderStrip(items, slide) {
+  function renderStrip(items, slide, cls = '') {
     const el = $('strip');
-    el.innerHTML = items.map((x) => `<b>${x}</b>`).join('');
+    el.innerHTML = items.map((x) => `<b class="${cls}">${x}</b>`).join('');
     if (slide) restart(el, 'slide');
   }
   const signChip = (i) => `<img src="${SIGNS[i].src}" alt="">`;
+  const pairChip = ([l, r]) => signChip(l) + signChip(r);
 
   /* ---------- sound ---------- */
   function audio() {
@@ -993,7 +1053,11 @@ details p{margin:6px 0 10px;line-height:1.45}
       if (ev && ev.digit != null) { showDigit(ev.digit); renderStrip(ev.upcoming, true); }
     } else if (view === 'gestures') {
       restart($('hintBox'), 'beat');
-      if (ev && ev.sign != null) { setHand(SIGNS[ev.sign].src, false); renderStrip(ev.upcoming.map(signChip), true); }
+      if (twoHands()) restart($('hintBox2'), 'beat');
+      if (ev && ev.pair) {
+        setHand(SIGNS[ev.pair[0]].src, false, 'L'); setHand(SIGNS[ev.pair[1]].src, false, 'R');
+        renderStrip(ev.upcoming.map(pairChip), true, 'pair');
+      } else if (ev && ev.sign != null) { setHand(SIGNS[ev.sign].src, false); renderStrip(ev.upcoming.map(signChip), true); }
     } else {
       restart($('body'), 'bob'); restart($('body2'), 'bob');
       if (ev) {
@@ -1027,6 +1091,7 @@ details p{margin:6px 0 10px;line-height:1.45}
     max = L.max; repeat = L.repeat; turns = L.turns; signsN = Math.min(L.signs, SIGNS.length);
     mixKinds = SIGNS.length ? ['digits', 'gestures', 'actions'] : ['digits', 'actions'];
     dq = []; sq = []; fill(dq, 1, max); if (signsN) fill(sq, 0, signsN - 1);
+    pq = []; swapPair = null; swapLeft = 0; if (twoHands()) fillPairs();
     count = 0; done = false; turned = false; aBeat = 0; nextTurn = 0;
     const one = MOVES.findIndex((m) => m.id === cfg.move);   // one chosen movement, or the level's set
     movePool = mode === 'actions' && one >= 0 ? [one] : MOVES.slice(0, L.moves).map((m, i) => i);
@@ -1043,8 +1108,10 @@ details p{margin:6px 0 10px;line-height:1.45}
     $('digit').textContent = ''; $('digit').classList.remove('pop');
     $('bar').style.width = '0%';
     [...$('dots').children].forEach((el) => el.classList.remove('on'));
-    renderStrip(first === 'gestures' ? sq.slice(0, 5).map(signChip) : dq.slice(0, 5), false);
+    if (first === 'gestures' && twoHands()) renderStrip(pq.slice(0, 5).map(pairChip), false, 'pair');
+    else renderStrip(first === 'gestures' ? sq.slice(0, 5).map(signChip) : dq.slice(0, 5), false);
     setHand(first === 'gestures' || cfg.hint ? handSrc(5) : null, true);   // the hand waves hello during the count-in
+    setHand(first === 'gestures' && twoHands() ? handSrc(5) : null, true, 'R');
     setBeat();
 
     active = true; playing = true;
@@ -1117,6 +1184,7 @@ details p{margin:6px 0 10px;line-height:1.45}
     $('lvHardT').textContent = M.levels.hard;
     $('hintField').hidden = !M.hint;
     $('moveField').hidden = !(m === 'actions' && MOVES.length > 1);
+    $('handsField').hidden = !((m === 'gestures' || m === 'mix') && SIGNS.length > 1);
     speedNote();
     $('setup').showModal();
   }
@@ -1128,14 +1196,16 @@ details p{margin:6px 0 10px;line-height:1.45}
     const show = secs(S.hold, S.bpm);
     const gap = L.turns === 'rare' ? S.swap * 2 : S.swap;
     const turn = (L.turns === 'random' ? 'в среднем раз в ' : 'раз в ') + secs(gap, S.bpm) + ' с';
+    const hands = f.get('hands');
     $('speedT').textContent = {
       digits: `Новая цифра раз в ${show} с.`,
-      gestures: `Новый жест раз в ${show} с.`,
+      gestures: hands === 'swap' ? `Жесты меняются руками раз в ${show} с, новая пара после четырёх смен.`
+        : hands === 'one' ? `Новый жест раз в ${show} с.` : `Новые жесты раз в ${show} с.`,
       actions: `Руки меняются ${turn}.`,
       mix: `Новая цифра или жест раз в ${show} с, руки меняются ${turn}.`
     }[cfg.mode];
   }
-  document.querySelectorAll('input[name="speed"], input[name="level"]').forEach((r) =>
+  document.querySelectorAll('input[name="speed"], input[name="level"], input[name="hands"]').forEach((r) =>
     r.addEventListener('change', speedNote));
 
   // Music: one of the tracks, or the plain metronome. Picking a track starts loading it.
@@ -1176,6 +1246,7 @@ details p{margin:6px 0 10px;line-height:1.45}
     const f = new FormData(e.target);
     cfg.level = f.get('level'); cfg.speed = f.get('speed'); cfg.sound = f.get('sound');
     cfg.move = f.get('move') || 'all';
+    cfg.hands = f.get('hands') || 'one';
     cfg.hint = f.get('hint') === '1'; cfg.minutes = Number(f.get('minutes'));
     $('setup').close();
     start();
