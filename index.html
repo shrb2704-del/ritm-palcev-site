@@ -110,25 +110,24 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#7DF3FF 0%,#8FB8FF 55%,
 .trust p{margin:0;font-size:14px;line-height:1.4;color:var(--soft);padding-left:16px;border-left:1px solid rgba(255,255,255,.3)}
 .trust b{color:var(--fg);font-weight:600}
 
-/* exercises: frosted cards over the mountains, like the feature cards in the reference */
-.cards{display:grid;gap:14px;align-self:center}
+/* exercises: frosted tiles over the mountains, two in a row, like the feature cards in the reference */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-self:center}
 .card{
-  display:flex;align-items:center;gap:12px;text-align:left;min-width:0;color:var(--fg);
-  padding:13px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.4);
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;text-align:left;min-width:0;color:var(--fg);
+  padding:12px;border-radius:18px;border:1px solid rgba(255,255,255,.4);
   background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.08));
   backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
   box-shadow:0 14px 40px rgba(20,24,90,.35), inset 0 1px 0 rgba(255,255,255,.45);
   transition:transform .2s ease, border-color .2s ease, background .2s ease;
 }
-button.card:hover{transform:translateX(-4px);border-color:rgba(255,255,255,.7);background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,.12))}
-button.card:active{transform:scale(.98)}
-.card .tile{flex:none;width:48px;height:48px;border-radius:15px;background:var(--grad);display:grid;place-items:center;overflow:hidden;box-shadow:0 6px 18px rgba(91,108,255,.55), inset 0 1px 0 rgba(255,255,255,.45)}
-.card .tile img{width:38px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(10,14,60,.3))}
-.card .tile svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.card .txt{min-width:0;flex:1}
-.card b{display:block;font-family:var(--display);font-weight:700;font-size:15.5px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
-.card span{display:block;color:var(--soft);font-size:13px;line-height:1.35;margin-top:2px}
-.card .go{flex:none;width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+button.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.7);background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,.12))}
+button.card:active{transform:scale(.97)}
+.card .tile{flex:none;width:44px;height:44px;border-radius:13px;background:var(--grad);display:grid;place-items:center;overflow:hidden;box-shadow:0 6px 18px rgba(91,108,255,.55), inset 0 1px 0 rgba(255,255,255,.45)}
+.card .tile img{width:36px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(10,14,60,.3))}
+.card .tile svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card .tile .aa{font:800 17px/1 var(--display);letter-spacing:-.02em}
+.card .tile .aa i{font-style:normal;color:#FFD43B}
+.card b{display:block;font-family:var(--display);font-weight:700;font-size:14.5px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
 
 /* big boards (Full HD and more): everything around the character grows with the screen */
 @media (min-width:1600px) and (min-height:900px){
@@ -140,12 +139,11 @@ button.card:active{transform:scale(.98)}
   .faces i{width:50px;height:50px}
   .faces img{width:36px;height:40px}
   .trust p{font-size:16px}
-  .cards{gap:16px}
-  .card{padding:16px 18px;gap:14px}
-  .card .tile{width:58px;height:58px}
-  .card .tile img{width:46px;height:52px}
-  .card b{font-size:18.5px}
-  .card span{font-size:14.5px}
+  .cards{gap:14px}
+  .card{padding:16px;gap:10px}
+  .card .tile{width:54px;height:54px}
+  .card .tile img{width:44px;height:48px}
+  .card b{font-size:17.5px}
 }
 /* square-ish boards: no room for the character between text and cards, so it stays behind them */
 @media (min-width:861px) and (max-width:1180px){
@@ -263,6 +261,89 @@ details p{margin:6px 0 10px;line-height:1.45}
 .mirror{position:absolute;inset:0;transform:scaleX(-1)}
 .arena:not(.signs) .hint2,.arena.signs:not(.two) .hint2{display:none}
 .arena.signs.two .hint{height:min(64vh,40vw)}
+/* rings: on the open palm a glowing dot shows which fingertip the thumb touches */
+.touch{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:none;pointer-events:none}
+.arena.rings .touch{display:block}
+.touch path{fill:none;stroke:#F9A8FF;stroke-width:10;stroke-linecap:round;stroke-dasharray:2 24;filter:drop-shadow(0 0 8px #F9A8FF)}
+.touch circle{fill:rgba(255,255,255,.16);stroke-width:9}
+.touch .th{stroke:#5EE7FF;filter:drop-shadow(0 0 10px #5EE7FF)}
+.touch .fg{stroke:#F9A8FF;filter:drop-shadow(0 0 14px #F9A8FF);transform-box:fill-box;transform-origin:center}
+.touch.go .fg{animation:touchpop var(--beat) ease-out}
+@keyframes touchpop{0%{transform:scale(.4)}40%{transform:scale(1.25)}100%{transform:none}}
+.touch text{fill:#fff;font:800 44px var(--display);text-anchor:middle;dominant-baseline:central}
+
+/* ---------- the newer exercises share one task area; each shows its own block ---------- */
+.task{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,30px);padding:clamp(54px,10vh,104px) 16px clamp(60px,10vh,100px);box-sizing:border-box}
+.tlabel{
+  margin:0;padding:10px 24px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.1);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  font:700 clamp(18px,2.8vh,30px)/1.15 var(--display);text-align:center;max-width:min(92vw,900px);
+}
+.tlabel:empty{visibility:hidden}
+.tbody{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;width:100%}
+.tbody > *{display:none}
+.task[data-kind="claps"] .beats,.task[data-kind="arrows"] .arrowbox,.task[data-kind="memory"] .memory,.task[data-kind="counting"] .calc{display:flex}
+.task[data-kind="colors"] .word{display:grid}
+/* claps: one bar, four beats, the current one lights up */
+.beats{gap:clamp(10px,2vw,28px);align-items:center;justify-content:center}
+.beats.slide{animation:slide .35s cubic-bezier(.2,.8,.2,1)}
+.tick{
+  position:relative;width:clamp(120px,min(19vw,36vh),300px);aspect-ratio:1;border-radius:28px;box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;
+  border:1px solid var(--edge);background:rgba(255,255,255,.08);opacity:.7;
+  transition:transform .15s ease, opacity .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.tick img{width:74%;height:68%;object-fit:contain;filter:drop-shadow(0 0 24px rgba(94,231,255,.3))}
+.tick span{font:800 clamp(16px,2.2vw,28px)/1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.tick i{position:absolute;top:10px;left:14px;font:700 clamp(13px,1.4vw,18px)/1 var(--display);font-style:normal;opacity:.7}
+.tick.rest::before{content:"";width:40%;height:10px;border-radius:5px;background:rgba(255,255,255,.6);margin:22% 0}
+.tick.on{opacity:1;transform:scale(1.08);background:linear-gradient(135deg,rgba(94,231,255,.3),rgba(123,108,255,.3));border-color:rgba(255,255,255,.75);box-shadow:0 0 44px rgba(94,231,255,.45)}
+.tick.rest.on{background:rgba(255,255,255,.12);box-shadow:0 0 30px rgba(255,255,255,.25)}
+/* colors: one word, painted in a colour that may not match it */
+.word{
+  place-items:center;box-sizing:border-box;min-width:min(76vw,980px);min-height:min(46vh,420px);padding:0 4vw;border-radius:36px;
+  font:800 clamp(30px,min(9vw,20vh),170px)/1 var(--display);letter-spacing:.02em;color:var(--ink,#fff);
+  text-shadow:0 0 40px color-mix(in srgb, var(--ink,#fff) 45%, transparent);
+}
+.word.pop{animation:grow .45s cubic-bezier(.2,.9,.3,1.2)}
+/* grow: like pop, but never invisible, so the task can't vanish if an animation stalls */
+@keyframes grow{0%{transform:scale(.72)}60%{transform:scale(1.06)}100%{transform:none}}
+/* arrows: the pointing hand turns; the ring turns red when the class must point the other way */
+.arrowbox{
+  position:relative;width:min(56vh,62vw);aspect-ratio:1;border-radius:50%;align-items:center;justify-content:center;box-sizing:border-box;
+  border:4px solid var(--ring,#5EE7FF);background:rgba(255,255,255,.05);
+  box-shadow:0 0 50px color-mix(in srgb, var(--ring,#5EE7FF) 55%, transparent), inset 0 0 40px color-mix(in srgb, var(--ring,#5EE7FF) 30%, transparent);
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.arrowbox img{width:76%;height:76%;object-fit:contain;transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.arrowbox b{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);display:none;padding:7px 18px;border-radius:999px;background:var(--ring);color:#0B0E2E;font:800 clamp(14px,2.2vh,22px)/1 var(--display);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.arrowbox.opp b{display:block}
+.arrowbox.pop{animation:nod var(--beat) ease-out}
+/* memory: show the gestures one by one, then only empty places, then the answer */
+.memory{flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4vh,26px);width:100%;height:100%}
+.membig{height:min(46vh,58vw);width:auto;aspect-ratio:640/900;object-fit:contain;filter:drop-shadow(0 0 44px rgba(94,231,255,.35))}
+.membig.pop{animation:grow .4s cubic-bezier(.2,.9,.3,1.2)}
+.memory:not(.show) .membig{display:none}
+.memrow{display:flex;gap:clamp(8px,1.4vw,18px);justify-content:center}
+.memrow b{
+  width:clamp(54px,7vw,110px);aspect-ratio:1;border-radius:20px;border:1px solid var(--edge);background:rgba(255,255,255,.07);
+  display:grid;place-items:center;font:800 clamp(24px,3.2vw,46px)/1 var(--display);color:rgba(255,255,255,.55);transition:transform .15s ease
+}
+.memrow b.on{color:#fff;border-color:#fff;transform:scale(1.1);background:linear-gradient(135deg,rgba(94,231,255,.32),rgba(123,108,255,.32));box-shadow:0 0 30px rgba(94,231,255,.45)}
+.memrow b img{width:86%;height:86%;object-fit:contain}
+.memory.check .memrow b{width:clamp(90px,min(15vw,30vh),210px);color:#fff}
+/* counting: the sum, then the answer with hands */
+.calc{align-items:center;justify-content:center;gap:clamp(20px,5vw,90px)}
+.sum{padding:clamp(20px,4vh,44px) clamp(28px,4vw,64px);border-radius:36px;font:800 clamp(52px,min(10vw,19vh),180px)/1 var(--display);white-space:nowrap}
+.sum em{font-style:normal;color:var(--cyan);text-shadow:0 0 30px rgba(94,231,255,.6)}
+.sum.pop{animation:nod .5s ease-out}
+.calchands{display:flex;gap:4px;height:min(54vh,38vw)}
+.cb{height:100%;aspect-ratio:640/900}
+.cb.m{transform:scaleX(-1)}
+.cb img{width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.85);transition:opacity .2s ease, transform .35s cubic-bezier(.2,1.5,.4,1);filter:drop-shadow(0 0 40px rgba(94,231,255,.35))}
+.cb img.in{opacity:1;transform:none}
+.play.paused .beats,.play.paused .word{animation-play-state:paused}
+
 .strip b.pair{width:auto;padding:0 6px;gap:2px;display:flex;justify-content:center}
 .strip b.pair img{width:clamp(18px,2.2vw,30px);height:78%;object-fit:contain}
 .strip b.pair img + img{transform:scaleX(-1)}
@@ -394,6 +475,11 @@ details p{margin:6px 0 10px;line-height:1.45}
   .arena.nohint .digit-card{width:min(46vh,86vw);height:min(46vh,86vw)}
   .arena.signs.two{flex-direction:row;gap:6px}
   .strip b.pair:nth-child(n+5){display:none}   /* four pairs fit across a phone */
+  .task[data-kind="claps"] .beats{display:grid;grid-template-columns:repeat(2,auto);gap:12px}
+  .tick{width:min(40vw,24vh)}
+  .calc{flex-direction:column;gap:16px}
+  .calchands{height:min(30vh,60vw)}
+  .arrowbox{width:min(70vw,44vh)}
   .arena.signs.two .hint{height:min(44vh,62vw)}
   .arena.nohint .digit{font-size:min(34vh,64vw)}
 }
@@ -407,6 +493,17 @@ details p{margin:6px 0 10px;line-height:1.45}
   .hint{height:min(70vh,44vw)}
   .arena.signs .hint{height:min(70vh,90vw)}
   .arena.signs.two .hint{height:min(64vh,40vw)}
+  /* the newer exercises: less room above and below, so everything shrinks to stay clear of the control bar */
+  .task{padding:46px 16px 64px;gap:6px}
+  .tlabel{font-size:15px;padding:6px 14px}
+  .tick{width:min(36vh,20vw)}
+  .word{min-height:44vh}
+  .arrowbox{width:min(46vh,40vw)}
+  .membig{height:28vh}
+  .memrow b{width:min(46px,13vh)}
+  .memory.check .memrow b{width:min(30vh,18vw)}
+  .calchands{height:min(44vh,30vw)}
+  .sum{font-size:min(16vh,9vw)}
   .stage{padding:38px 16px 30px}
   .dots{bottom:12px;gap:10px}
   .dots i{width:10px;height:10px}
@@ -458,7 +555,7 @@ details p{margin:6px 0 10px;line-height:1.45}
         </div>
         <div class="trust">
           <span class="faces" aria-hidden="true"><i><img src="img/hand-1.webp" alt=""></i><i><img src="img/hand-3.webp" alt=""></i><i><img src="img/hand-5.webp" alt=""></i><i><img src="img/sign-thumb.webp" alt=""></i></span>
-          <p><b>4 упражнения, 9 движений, 4 скорости</b><br>Без камеры и входа для детей, 1–3 минуты</p>
+          <p><b>10 упражнений, 3 уровня, 4 скорости</b><br>Без камеры и входа для детей, 1–3 минуты</p>
         </div>
       </div>
 
@@ -466,24 +563,34 @@ details p{margin:6px 0 10px;line-height:1.45}
 
       <section class="cards" id="cards" aria-label="Упражнения">
         <button class="card" type="button" data-start="digits">
-          <span class="tile"><img src="img/hand-2.webp" alt=""></span>
-          <span class="txt"><b>Цифры и пальцы</b><span>Покажи столько пальцев, сколько видишь</span></span>
-          <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span class="tile"><img src="img/hand-2.webp" alt=""></span><b>Цифры и пальцы</b>
+        </button>
+        <button class="card" type="button" data-start="counting">
+          <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v6M4 7h6M14 7h6M4 17h6M14 15h6M14 19h6"/></svg></span><b>Счёт на пальцах</b>
         </button>
         <button class="card" type="button" data-start="gestures" id="cardSigns" hidden>
-          <span class="tile"><img id="cardSignsImg" alt=""></span>
-          <span class="txt"><b>Жесты</b><span>Жесты одной и двумя руками</span></span>
-          <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span class="tile"><img id="cardSignsImg" alt=""></span><b>Жесты</b>
+        </button>
+        <button class="card" type="button" data-start="rings">
+          <span class="tile"><img src="img/hand-5.webp" alt=""></span><b>Колечки</b>
+        </button>
+        <button class="card" type="button" data-start="claps">
+          <span class="tile"><img src="img/beat-clap.webp" alt=""></span><b>Хлопки под ритм</b>
+        </button>
+        <button class="card" type="button" data-start="arrows">
+          <span class="tile"><img src="img/point.webp" alt=""></span><b>Право-лево</b>
+        </button>
+        <button class="card" type="button" data-start="memory">
+          <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Запомни и повтори</b>
+        </button>
+        <button class="card" type="button" data-start="colors">
+          <span class="tile"><span class="aa">А<i>а</i></span></span><b>Цвет и слово</b>
         </button>
         <button class="card" type="button" data-start="actions">
-          <span class="tile"><img src="img/pose-head-belly.webp" alt=""></span>
-          <span class="txt"><b>Разные действия</b><span>Руки делают разное, 9 движений</span></span>
-          <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span class="tile"><img src="img/pose-head-belly.webp" alt=""></span><b>Разные действия</b>
         </button>
         <button class="card" type="button" data-start="mix">
-          <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.5 4-3M13 10c1-1.5 2-3 4-3h3"/><path d="M17 4l3 3-3 3M17 14l3 3-3 3"/></svg></span>
-          <span class="txt"><b>Смешанная разминка</b><span>Все упражнения по очереди</span></span>
-          <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.5 4-3M13 10c1-1.5 2-3 4-3h3"/><path d="M17 4l3 3-3 3M17 14l3 3-3 3"/></svg></span><b>Смешанная разминка</b>
         </button>
       </section>
     </main>
@@ -498,7 +605,13 @@ details p{margin:6px 0 10px;line-height:1.45}
     <li><b>Цифры и пальцы.</b> На экране цифра от 1 до 5, дети показывают столько же пальцев.</li>
     <li id="howSigns" hidden><b>Жесты.</b> Рука на экране показывает жест, дети повторяют его. Можно одной рукой или двумя: обе одинаково, у каждой руки свой жест или «меняй руки», когда жесты перескакивают с руки на руку, как в упражнении «кулак-ладонь».</li>
     <li><b>Разные действия.</b> Дети повторяют за персонажем, как в зеркале, а руки делают разное. Движений девять: кулак и ладонь, голова и живот, «шесть-семь», капитан, нос и ухо, класс и окей, круг и взмахи, молоток и пила, круг и треугольник. В «шесть-семь» ладони смотрят вверх и по очереди идут вверх и вниз, как чаши весов. Круговая стрелка значит «веди по кругу», треугольник значит «рисуй треугольник», расходящиеся кольца значат «хлопай», ровное кольцо значит «держи руку здесь», стрелка вверх-вниз значит «маши» или «стучи молотком», стрелка вправо-влево значит «пили». Когда персонаж поворачивается, руки меняются.</li>
-    <li><b>Смешанная разминка.</b> Упражнения идут по очереди.</li>
+    <li><b>Счёт на пальцах.</b> На экране пример, дети считают и показывают ответ пальцами, потом экран показывает правильный ответ. На сложном уровне ответы до 10, двумя руками.</li>
+    <li><b>Колечки.</b> Большой палец по очереди касается других пальцев, на обеих руках сразу. Светящаяся точка показывает, какого пальца коснуться. На сложном уровне руки идут навстречу друг другу.</li>
+    <li><b>Хлопки под ритм.</b> На каждый счёт такта своё действие: хлоп, топ или по коленям. На сложном уровне бывает «тихо»: на этот счёт ничего не делаем.</li>
+    <li><b>Право-лево.</b> Рука на экране показывает направление, дети показывают туда же. На сложном уровне красный круг значит «наоборот».</li>
+    <li><b>Запомни и повтори.</b> Экран показывает несколько жестов подряд и прячет их. Класс повторяет по памяти, потом сверяется с ответом.</li>
+    <li><b>Цвет и слово.</b> Слово написано цветными буквами. Дети называют вслух цвет букв, а не слово: на слове «КРАСНЫЙ» синими буквами правильно сказать «синий».</li>
+    <li><b>Смешанная разминка.</b> Упражнения идут по очереди: цифры, хлопки, жесты, стрелки, движения, цвета, колечки и счёт.</li>
     <li><b>Уровень и скорость.</b> Уровень задаёт, что показывать, а скорость задаёт, как часто это меняется. Любой уровень можно запустить на любой из четырёх скоростей.</li>
   </ul>
   <p class="sub">Камера и вход для детей не нужны. Учитель смотрит на класс и выбирает уровень.</p>
@@ -599,9 +712,23 @@ details p{margin:6px 0 10px;line-height:1.45}
     <div class="hint" id="hintBox" aria-hidden="true">
       <img class="hand" id="handA" alt="">
       <img class="hand" id="handB" alt="">
+      <svg class="touch" id="touchL" viewBox="0 0 640 900" aria-hidden="true"></svg>
     </div>
     <div class="hint hint2" id="hintBox2" aria-hidden="true">
-      <div class="mirror"><img class="hand" id="handC" alt=""><img class="hand" id="handD" alt=""></div>
+      <div class="mirror"><img class="hand" id="handC" alt=""><img class="hand" id="handD" alt="">
+        <svg class="touch" id="touchR" viewBox="0 0 640 900" aria-hidden="true"></svg></div>
+    </div>
+  </div>
+
+  <div class="task" id="task" hidden>
+    <p class="tlabel" id="tLabel"></p>
+    <div class="tbody">
+      <div class="beats" id="beats"></div>
+      <div class="word glass" id="word"></div>
+      <div class="arrowbox" id="arrowBox"><img id="arrowImg" src="img/point.webp" alt=""><b>наоборот</b></div>
+      <div class="memory" id="memory"><img class="membig" id="memBig" alt=""><div class="memrow" id="memRow"></div></div>
+      <div class="calc" id="calc"><div class="sum glass" id="sum"></div>
+        <div class="calchands"><span class="cb"><img id="calcA" alt=""></span><span class="cb m"><img id="calcB" alt=""></span></div></div>
     </div>
   </div>
 
@@ -711,6 +838,30 @@ details p{margin:6px 0 10px;line-height:1.45}
   ];
   let TRACK = TRACKS[0];
   const SEG = 16; // mix: beats in one block before the exercise changes
+  // ---- the newer exercises ----
+  // claps: what each beat of the bar asks for
+  const BEATS = {
+    clap:  { src: 'img/beat-clap.webp',  word: 'хлоп' },
+    stomp: { src: 'img/beat-stomp.webp', word: 'топ' },
+    knees: { src: 'img/beat-knees.webp', word: 'колени' },
+    rest:  { src: null,                  word: 'тихо' }
+  };
+  const BEAT_POOL = { easy: ['clap', 'stomp'], medium: ['clap', 'stomp', 'knees'], hard: ['clap', 'stomp', 'knees', 'rest'] };
+  // colors: the word and its paint; easy and medium use the first four
+  const INKS = [['КРАСНЫЙ', '#FF5A6E'], ['СИНИЙ', '#5B8CFF'], ['ЗЕЛЁНЫЙ', '#3DDC84'], ['ЖЁЛТЫЙ', '#FFD43B'],
+                ['ОРАНЖЕВЫЙ', '#FF9F40'], ['ФИОЛЕТОВЫЙ', '#B57BFF']];
+  // arrows: the pointing hand is drawn pointing right
+  const DIRS = { right: 'none', left: 'scaleX(-1)', up: 'rotate(-90deg)', down: 'rotate(90deg)' };
+  const MEM_N = { easy: 3, medium: 4, hard: 5 };          // memory: gestures to remember
+  const MEM_PER = { slow: 3, medium: 2, hard: 2, super: 1 };   // memory: beats each gesture stays
+  // rings: which finger the thumb touches, 1 = index … 4 = little, step by step
+  const RING_SEQ = { easy: [1, 2, 3, 4, 4, 3, 2, 1], medium: [1, 2, 3, 4, 3, 2], hard: [1, 2, 3, 4, 3, 2] };
+  // fingertips on img/hand-5.webp (640×900), measured on the picture; th = thumb
+  const TIPS = { th: [560, 368], 1: [414, 118], 2: [285, 76], 3: [157, 118], 4: [66, 212] };
+  // counting: beats to think, beats with the answer; every cycle but the slow one fits a 16-beat block of the mix
+  const CALC_T = { slow: [24, 8], medium: [10, 6], hard: [6, 2], super: [5, 3] };
+  const TASK_KINDS = ['claps', 'colors', 'arrows', 'memory', 'counting'];
+
   const MODES = {
     digits: {
       title: 'Цифры и пальцы', hint: true,
@@ -733,9 +884,51 @@ details p{margin:6px 0 10px;line-height:1.45}
                 medium: 'Шесть движений, ровная смена рук',
                 hard: 'Все девять движений, руки меняются неожиданно' }
     },
+    counting: {
+      title: 'Счёт на пальцах', hint: false,
+      sub: 'На экране пример. Дети считают и показывают ответ пальцами, потом экран показывает правильный ответ.',
+      levels: { easy: 'Сложение до 5',
+                medium: 'Сложение и вычитание до 5',
+                hard: 'Сложение и вычитание до 10, ответ двумя руками' }
+    },
+    rings: {
+      title: 'Колечки', hint: false,
+      sub: 'Большой палец по очереди касается других пальцев, на обеих руках сразу. Светящаяся точка показывает, какого.',
+      levels: { easy: 'По порядку туда и обратно, руки одинаково',
+                medium: 'Без остановки на краю, руки одинаково',
+                hard: 'Руки навстречу: одна от указательного, другая от мизинца' }
+    },
+    claps: {
+      title: 'Хлопки под ритм', hint: false,
+      sub: 'На каждый счёт такта своё действие: хлоп, топ или по коленям. Класс повторяет под музыку.',
+      levels: { easy: 'Хлоп и топ',
+                medium: 'Хлоп, топ и по коленям',
+                hard: 'Добавляется «тихо»: на этот счёт ничего не делаем' }
+    },
+    arrows: {
+      title: 'Право-лево', hint: false,
+      sub: 'Рука на экране показывает направление, дети показывают рукой туда же.',
+      levels: { easy: 'Только влево и вправо',
+                medium: 'Влево, вправо, вверх и вниз',
+                hard: 'Красный круг: показать наоборот' }
+    },
+    memory: {
+      title: 'Запомни и повтори', hint: false,
+      sub: 'Экран показывает несколько жестов подряд и прячет их. Класс повторяет по памяти, потом сверяется с ответом.',
+      levels: { easy: 'Три жеста из трёх',
+                medium: 'Четыре жеста из пяти',
+                hard: 'Пять жестов из шести' }
+    },
+    colors: {
+      title: 'Цвет и слово', hint: false,
+      sub: 'Слово написано цветными буквами. Дети называют вслух цвет букв, а не само слово.',
+      levels: { easy: 'Четыре цвета, слово совпадает с цветом',
+                medium: 'Слово и цвет совпадают через раз',
+                hard: 'Шесть цветов, слово всегда обманывает' }
+    },
     mix: {
       title: 'Смешанная разминка', hint: true,
-      sub: 'Упражнения идут по очереди, блоками по несколько секунд.',
+      sub: 'Цифры, хлопки, жесты, стрелки, движения, цвета, колечки и счёт идут по очереди, блоками по несколько секунд.',
       levels: { easy: 'Цифры 1–3 с подсказкой, редкая смена рук',
                 medium: 'Цифры 1–5 с подсказкой, ровная смена рук',
                 hard: 'Повторы без подсказки, неожиданная смена рук' }
@@ -760,6 +953,7 @@ details p{margin:6px 0 10px;line-height:1.45}
   let dq = [], sq = [], count = 0, nextTime = 0, total = 0;
   let pq = [], swapPair = null, swapLeft = 0;   // two-hand gestures: queue of [left, right] pairs
   let turned = false, aBeat = 0, nextTurn = 0;
+  let clapPat = null, clapNext = null, inkLast = -1, wordLast = -1, dirLast = '', memSeq = [], calcQ = null, calcLast = '';
   let movePool = [0], moveSeg = MOVE_SEG, moveIdx = 0, shownMove = -1;
   // trackState: off (metronome) · starting · on (the track is the clock) · failed (built-in loop instead)
   let music = null, trackState = 'off', loopBase = 0;
@@ -834,6 +1028,20 @@ details p{margin:6px 0 10px;line-height:1.45}
       const sign = local % hold === 0 ? take(sq, 0, signsN - 1) : null;
       return { kind, sign, upcoming: sq.slice(0, 5) };
     }
+    if (kind === 'claps') {                        // a pattern lasts a few bars, the light walks over its four beats
+      const len = 4 * Math.max(1, swap / 4), fresh = local % len === 0;
+      if (fresh) { clapPat = clapNext || newClap(); clapNext = newClap(clapPat); }
+      return { kind, pat: clapPat, step: local % 4, fresh };
+    }
+    if (kind === 'colors') return local % hold ? { kind } : { kind, ...newColor() };
+    if (kind === 'arrows') return local % hold ? { kind } : { kind, ...newArrow() };
+    if (kind === 'memory') return { kind, ...memAt(local) };
+    if (kind === 'counting') return { kind, ...calcAt(local) };
+    if (kind === 'rings') {
+      if (local % hold) return { kind };
+      const seq = RING_SEQ[cfg.level], f = seq[Math.floor(local / hold) % seq.length];
+      return { kind, fingers: [f, cfg.level === 'hard' ? 5 - f : f] };
+    }
     const fresh = aBeat % moveSeg === 0 && (aBeat === 0 || movePool.length > 1);
     if (fresh) {                                  // a new movement starts, not turned
       moveIdx = movePool[(aBeat / moveSeg) % movePool.length];
@@ -873,13 +1081,22 @@ details p{margin:6px 0 10px;line-height:1.45}
     restart($('actor'), 'enter');
   }
   function setView(kind) {
-    const hands = kind === 'digits' || kind === 'gestures';
+    const arena = kind === 'digits' || kind === 'gestures' || kind === 'rings', task = TASK_KINDS.includes(kind);
     view = kind;
-    $('arena').hidden = !hands;
-    $('stripWrap').hidden = !hands;
+    $('arena').hidden = !arena;
+    $('stripWrap').hidden = !(kind === 'digits' || kind === 'gestures');
     $('stage').hidden = kind !== 'actions';
-    $('arena').classList.toggle('signs', kind === 'gestures');
-    $('arena').classList.toggle('two', kind === 'gestures' && twoHands());
+    $('task').hidden = !task;
+    $('task').dataset.kind = task ? kind : '';
+    $('tLabel').textContent = task ? taskLabel(kind) : '';
+    $('arena').classList.toggle('signs', kind === 'gestures' || kind === 'rings');
+    $('arena').classList.toggle('two', (kind === 'gestures' && twoHands()) || kind === 'rings');
+    $('arena').classList.toggle('rings', kind === 'rings');
+    if (kind === 'rings') {                        // two open palms stay; only the dots move
+      setHand(handSrc(5), false, 'L'); setHand(handSrc(5), false, 'R');
+      $('touchL').innerHTML = ''; $('touchR').innerHTML = '';
+    }
+    if (kind === 'claps' && clapNext && !clapPat) renderBeats(clapNext, false);   // a preview while counting in
   }
   function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
@@ -917,6 +1134,104 @@ details p{margin:6px 0 10px;line-height:1.45}
   }
   function fillPairs() { while (pq.length < 6) pq.push(nextPair()); }
   function takePair() { const pr = pq.shift(); fillPairs(); return pr; }
+
+  /* ---------- the newer exercises: what comes next ---------- */
+  const rnd = (n) => Math.floor(Math.random() * n);
+  function newClap(prev) {
+    const pool = BEAT_POOL[cfg.level];
+    for (;;) {
+      const pt = [0, 1, 2, 3].map(() => pool[rnd(pool.length)]);
+      if (new Set(pt).size < 2 || pt[0] === 'rest' || pt.filter((b) => b === 'rest').length > 1) continue;
+      if (prev && pt.join() === prev.join()) continue;
+      return pt;
+    }
+  }
+  function newColor() {                            // the paint is the answer, so it never repeats twice running
+    const n = cfg.level === 'hard' ? 6 : 4;
+    let ink; do { ink = rnd(n); } while (ink === inkLast);
+    inkLast = ink;
+    const trick = cfg.level === 'hard' || (cfg.level === 'medium' && Math.random() < 0.5);
+    let word = ink;
+    if (trick) { do { word = rnd(n); } while (word === ink || word === wordLast); }
+    wordLast = word;
+    return { word, ink };
+  }
+  function newArrow() {
+    const pool = cfg.level === 'easy' ? ['left', 'right'] : ['left', 'right', 'up', 'down'];
+    let dir; do { dir = pool[rnd(pool.length)]; } while (pool.length > 2 && dir === dirLast);
+    dirLast = dir;
+    return { dir, opp: cfg.level === 'hard' && Math.random() < 0.4 };
+  }
+  // memory: show the gestures one by one, then the same number of beats to repeat them, then 4 beats with the answer
+  function memAt(local) {
+    const n = MEM_N[cfg.level], per = MEM_PER[cfg.speed], show = n * per, pos = local % (show * 2 + 4);
+    if (pos === 0) {
+      memSeq = [];
+      while (memSeq.length < n) { const v = rnd(signsN); if (v !== memSeq[memSeq.length - 1]) memSeq.push(v); }
+    }
+    if (pos < show) return { phase: 'show', i: Math.floor(pos / per), fresh: pos % per === 0, seq: memSeq };
+    if (pos < show * 2) return { phase: 'recall', i: Math.floor((pos - show) / per), fresh: (pos - show) % per === 0, seq: memSeq };
+    return { phase: 'check', i: -1, fresh: pos === show * 2, seq: memSeq };
+  }
+  function calcAt(local) {
+    const [ask, ans] = mode === 'mix' && cfg.speed === 'slow' ? CALC_T.medium : CALC_T[cfg.speed], pos = local % (ask + ans);
+    if (pos === 0) calcQ = newSum();
+    return { q: calcQ, phase: pos < ask ? 'ask' : 'answer', fresh: pos === 0 || pos === ask };
+  }
+  function newSum() {
+    const top = cfg.level === 'hard' ? 10 : 5, minus = cfg.level !== 'easy';
+    for (;;) {
+      const a = 1 + rnd(top), b = 1 + rnd(top - 1);
+      let q = null;
+      if (minus && Math.random() < 0.5) { if (a - b >= 0) q = { a, op: '−', b, r: a - b }; }
+      else if (a + b <= top) q = { a, op: '+', b, r: a + b };
+      if (q && `${a}${q.op}${b}` !== calcLast) { calcLast = `${a}${q.op}${b}`; return q; }
+    }
+  }
+
+  /* ---------- the newer exercises: drawing ---------- */
+  function taskLabel(kind) {
+    return {
+      claps: 'Повторяй за экраном',
+      colors: 'Назови цвет букв',
+      arrows: cfg.level === 'hard' ? 'Зелёный: туда же. Красный: наоборот' : 'Покажи рукой туда же',
+      memory: 'Приготовились',
+      counting: 'Посчитай и покажи пальцами'
+    }[kind] || '';
+  }
+  function renderBeats(pat, slide) {
+    const el = $('beats');
+    el.innerHTML = pat.map((b, i) => `<div class="tick${b === 'rest' ? ' rest' : ''}"><i>${i + 1}</i>${
+      BEATS[b].src ? `<img src="${BEATS[b].src}" alt="">` : ''}<span>${BEATS[b].word}</span></div>`).join('');
+    if (slide) restart(el, 'slide');
+  }
+  function renderMemory(ev) {
+    $('memory').className = 'memory ' + ev.phase;
+    $('tLabel').textContent = { show: 'Запомни', recall: 'Повтори!', check: 'Проверь' }[ev.phase];
+    if (ev.phase === 'show' && ev.fresh) { const b = $('memBig'); b.src = SIGNS[ev.seq[ev.i]].src; restart(b, 'pop'); }
+    $('memRow').innerHTML = ev.seq.map((v, i) => ev.phase === 'check'
+      ? `<b><img src="${SIGNS[v].src}" alt=""></b>`
+      : `<b${i === ev.i ? ' class="on"' : ''}>${ev.phase === 'recall' ? '?' : i + 1}</b>`).join('');
+  }
+  function renderCalc(ev) {
+    const { a, op, b, r } = ev.q, answer = ev.phase === 'answer';
+    $('sum').innerHTML = `${a} ${op} ${b} = <em>${answer ? r : '?'}</em>`;
+    restart($('sum'), 'pop');
+    const A = $('calcA'), B = $('calcB');
+    A.className = ''; B.className = '';
+    if (!answer) return;
+    A.src = r === 0 ? SIGNS[0].src : handSrc(Math.min(r, 5)); void A.offsetWidth; A.className = 'in';
+    if (r > 5) { B.src = handSrc(r - 5); void B.offsetWidth; B.className = 'in'; }
+  }
+  // rings: a dotted line from the thumb to the fingertip it touches; the right box is mirrored, so its digit is flipped back
+  function setTouch(id, f, mirrored) {
+    const [tx, ty] = TIPS.th, [fx, fy] = TIPS[f];
+    const cx = ((tx + fx) / 2 + 330) / 2, cy = ((ty + fy) / 2 + 430) / 2;
+    const el = $(id);
+    el.innerHTML = `<path d="M${tx} ${ty}Q${cx} ${cy} ${fx} ${fy}"/><circle class="th" cx="${tx}" cy="${ty}" r="34"/>` +
+      `<circle class="fg" cx="${fx}" cy="${fy}" r="40"/><text transform="translate(${fx} ${fy})${mirrored ? ' scale(-1 1)' : ''}">${f}</text>`;
+    restart(el, 'go');
+  }
   const handSrc = (d) => `img/hand-${d}.webp`;
 
   function showDigit(d) {
@@ -1058,6 +1373,34 @@ details p{margin:6px 0 10px;line-height:1.45}
         setHand(SIGNS[ev.pair[0]].src, false, 'L'); setHand(SIGNS[ev.pair[1]].src, false, 'R');
         renderStrip(ev.upcoming.map(pairChip), true, 'pair');
       } else if (ev && ev.sign != null) { setHand(SIGNS[ev.sign].src, false); renderStrip(ev.upcoming.map(signChip), true); }
+    } else if (view === 'rings') {
+      restart($('hintBox'), 'beat'); restart($('hintBox2'), 'beat');
+      if (ev && ev.fingers) {
+        if (document.querySelector('#arena .hand.wave')) { setHand(handSrc(5), false, 'L'); setHand(handSrc(5), false, 'R'); }
+        setTouch('touchL', ev.fingers[0], false); setTouch('touchR', ev.fingers[1], true);
+      }
+    } else if (view === 'claps') {
+      if (ev && ev.pat) {
+        if (ev.fresh) renderBeats(ev.pat, true);
+        [...$('beats').children].forEach((el, i) => el.classList.toggle('on', i === ev.step));
+      }
+    } else if (view === 'colors') {
+      if (ev && ev.ink != null) {
+        const w = $('word');
+        w.textContent = INKS[ev.word][0]; w.style.setProperty('--ink', INKS[ev.ink][1]); restart(w, 'pop');
+      }
+    } else if (view === 'arrows') {
+      if (ev && ev.dir) {
+        const b = $('arrowBox');
+        $('arrowImg').style.transform = DIRS[ev.dir];
+        b.classList.toggle('opp', ev.opp);
+        b.style.setProperty('--ring', cfg.level === 'hard' ? (ev.opp ? '#FF5A6E' : '#3DDC84') : '#5EE7FF');
+        restart(b, 'pop');
+      }
+    } else if (view === 'memory') {
+      if (ev && ev.phase) renderMemory(ev);
+    } else if (view === 'counting') {
+      if (ev && ev.q && ev.fresh) renderCalc(ev);
     } else {
       restart($('body'), 'bob'); restart($('body2'), 'bob');
       if (ev) {
@@ -1089,7 +1432,9 @@ details p{margin:6px 0 10px;line-height:1.45}
     mode = cfg.mode;
     bpm = S.bpm; hold = S.hold; swap = S.swap;
     max = L.max; repeat = L.repeat; turns = L.turns; signsN = Math.min(L.signs, SIGNS.length);
-    mixKinds = SIGNS.length ? ['digits', 'gestures', 'actions'] : ['digits', 'actions'];
+    mixKinds = SIGNS.length ? ['digits', 'claps', 'gestures', 'arrows', 'actions', 'colors', 'rings', 'counting']
+                            : ['digits', 'claps', 'arrows', 'actions', 'colors', 'rings', 'counting'];
+    clapPat = null; clapNext = newClap(); inkLast = -1; wordLast = -1; dirLast = ''; memSeq = []; calcQ = null; calcLast = '';
     dq = []; sq = []; fill(dq, 1, max); if (signsN) fill(sq, 0, signsN - 1);
     pq = []; swapPair = null; swapLeft = 0; if (twoHands()) fillPairs();
     count = 0; done = false; turned = false; aBeat = 0; nextTurn = 0;
@@ -1102,6 +1447,11 @@ details p{margin:6px 0 10px;line-height:1.45}
 
     const first = kindAt(0);
     $('home').hidden = true; $('play').hidden = false; $('finish').hidden = true;
+    // what the newer exercises show while the class counts in
+    $('word').textContent = 'Готовы?'; $('word').style.setProperty('--ink', '#fff');
+    $('arrowImg').style.transform = 'none'; $('arrowBox').classList.remove('opp'); $('arrowBox').style.setProperty('--ring', '#5EE7FF');
+    $('memory').className = 'memory'; $('memRow').innerHTML = '';
+    $('sum').innerHTML = 'Готовы?'; $('calcA').className = ''; $('calcB').className = '';
     setView(first);
     $('stage').classList.add('idle'); $('actor').classList.remove('flip');
     $('arena').classList.toggle('nohint', !cfg.hint);
@@ -1110,8 +1460,8 @@ details p{margin:6px 0 10px;line-height:1.45}
     [...$('dots').children].forEach((el) => el.classList.remove('on'));
     if (first === 'gestures' && twoHands()) renderStrip(pq.slice(0, 5).map(pairChip), false, 'pair');
     else renderStrip(first === 'gestures' ? sq.slice(0, 5).map(signChip) : dq.slice(0, 5), false);
-    setHand(first === 'gestures' || cfg.hint ? handSrc(5) : null, true);   // the hand waves hello during the count-in
-    setHand(first === 'gestures' && twoHands() ? handSrc(5) : null, true, 'R');
+    setHand(first === 'gestures' || first === 'rings' || cfg.hint ? handSrc(5) : null, true);   // the hand waves hello during the count-in
+    setHand((first === 'gestures' && twoHands()) || first === 'rings' ? handSrc(5) : null, true, 'R');
     setBeat();
 
     active = true; playing = true;
@@ -1202,6 +1552,12 @@ details p{margin:6px 0 10px;line-height:1.45}
       gestures: hands === 'swap' ? `Жесты меняются руками раз в ${show} с, новая пара после четырёх смен.`
         : hands === 'one' ? `Новый жест раз в ${show} с.` : `Новые жесты раз в ${show} с.`,
       actions: `Руки меняются ${turn}.`,
+      counting: `${secs(CALC_T[f.get('speed')][0], S.bpm)} с на счёт, потом ${secs(CALC_T[f.get('speed')][1], S.bpm)} с ответ.`,
+      rings: `Палец меняется раз в ${show} с.`,
+      claps: `Ритм меняется раз в ${secs(4 * Math.max(1, S.swap / 4), S.bpm)} с.`,
+      arrows: `Новое направление раз в ${show} с.`,
+      memory: `Каждый жест виден ${secs(MEM_PER[f.get('speed')], S.bpm)} с.`,
+      colors: `Новое слово раз в ${show} с.`,
       mix: `Новая цифра или жест раз в ${show} с, руки меняются ${turn}.`
     }[cfg.mode];
   }
@@ -1221,6 +1577,7 @@ details p{margin:6px 0 10px;line-height:1.45}
     '<label class="opt"><input type="radio" name="move" id="mvAll" value="all" checked><span class="box">Все по очереди</span></label>' +
     MOVES.map((m) => `<label class="opt"><input type="radio" name="move" id="mv-${m.id}" value="${m.id}"><span class="box">${m.name}</span></label>`).join('');
   MOVES.forEach((m) => { const im = new Image(); im.src = m.src; });
+  ['img/beat-clap.webp', 'img/beat-stomp.webp', 'img/beat-knees.webp', 'img/point.webp'].forEach((src) => { const im = new Image(); im.src = src; });
 
   if (SIGNS.length) {                              // the gestures exercise appears with its pictures
     $('cardSigns').hidden = false; $('cardSignsImg').src = SIGNS[0].src; $('howSigns').hidden = false;
