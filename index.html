@@ -1059,7 +1059,7 @@ details p{margin:6px 0 10px;line-height:1.45}
       music.preservesPitch = true; music.mozPreservesPitch = true; music.webkitPreservesPitch = true;
       music.addEventListener('ended', () => {      // a long session outlasts the file: start it again
         if (!active || done || trackState !== 'on') return;
-        loopBase = count; music.currentTime = TRACK.start || 0;
+        loopBase = count; music.currentTime = TRACK.start || 0; resetChart();
         music.play().catch(trackFail);
       });
       music.addEventListener('error', () => { if (trackState === 'starting' || trackState === 'on') trackFail(); });
@@ -1314,32 +1314,67 @@ details p{margin:6px 0 10px;line-height:1.45}
     rmemo.set(k, v);
     return v;
   }
+  /* Song charts. A chart lists, for each level, the moments (seconds in the song) of its real hits and the lane
+     for each one: kick on the count = stomp, kick between the counts = knees, clap = clap, voice and synths = chest,
+     hi-hats = snap. With a chart the lights follow the song itself, timed by the song's own clock. */
+  const CHARTS = {};
+  function loadChart(id) {
+    if (!id || CHARTS[id]) return;
+    CHARTS[id] = 'loading';
+    fetch(`charts/${id}.json`).then((r) => (r.ok ? r.json() : null)).then((c) => { CHARTS[id] = c || null; speedNote(); })
+      .catch(() => { CHARTS[id] = null; });
+  }
+  let chartNext = 0, chartHit = 0;                 // the next light to launch and the next one to land
+  function chartNotes() {
+    const c = TRACK.chart && CHARTS[TRACK.chart];
+    return c && typeof c === 'object' ? c[cfg.level] : null;
+  }
+  // the lights follow the song's chart only while the song itself is playing; otherwise they keep the beat
+  function chartOn() { return rhythmOn && cfg.sound !== 'click' && trackState === 'on' && !!chartNotes(); }
+  function resetChart() { chartNext = 0; chartHit = 0; }
+  // the beat of the lesson that a moment of the song falls on: lights only during the lesson and in rhythm blocks
+  function rhythmAt(tt) {
+    const n = loopBase + (tt - TRACK.first) / (60 / TRACK.bpm);
+    const k = Math.floor(n + 0.25) - COUNT_IN;
+    return k >= 0 && k < total && kindAt(k) === 'rhythm';
+  }
+  function chartTick() {
+    if (!chartOn() || !playing || music.paused) return;
+    const notes = chartNotes(), lead = LEAD * 60 / TRACK.bpm, shift = TRACK.shift || 0;
+    const now = music.currentTime - cfg.offset / 1000;   // a positive screen offset shows everything a little later
+    while (chartNext < notes.length && notes[chartNext][0] + shift - lead <= now) {
+      const [t, lane] = notes[chartNext++], tt = t + shift;
+      if (tt >= now - 0.05 && rhythmAt(tt)) spawnLane(lane, tt - now);
+    }
+    // the scheduler ticks every 25 ms, so a pad lights up to half a tick early rather than up to a tick late
+    while (chartHit < notes.length && notes[chartHit][0] + shift <= now + 0.0125) {
+      const [t, lane] = notes[chartHit++], tt = t + shift;
+      if (tt >= now - 0.15 && view === 'rhythm' && rhythmAt(tt)) hitLane(lane);
+    }
+  }
+  function spawnLane(id, dur) {
+    const beam = document.querySelector(`#lanes .lane[data-id="${id}"] .beam`);
+    if (!beam || dur <= 0) return;
+    const el = document.createElement('i');
+    el.className = 'note'; el.style.animationDuration = dur + 's';
+    el.addEventListener('animationend', () => el.remove());
+    beam.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 4) * 1000);   // never pile up, even if an animation stalls
+  }
+  function hitLane(id) {
+    const lane = document.querySelector(`#lanes .lane[data-id="${id}"]`);
+    if (lane) { restart(lane.querySelector('.pad'), 'hit'); restart(lane.querySelector('.ltile'), 'hit'); }
+  }
+  loadChart('daidai');                             // small: only times and lanes, never the song
+
   function renderLanes() {
     const ids = LANE_POOL[cfg.level];
     $('lanes').innerHTML = LANES.filter((l) => ids.includes(l.id)).map((l) =>
       `<div class="lane" data-id="${l.id}" style="--c:${l.c}"><div class="beam"></div><div class="pad"></div>` +
       `<div class="ltile"><img src="${l.src}" alt=""><span>${l.word}</span></div></div>`).join('');
   }
-  function spawnNotes(k) {
-    const v = noteAt(k);
-    if (!v) return;
-    const dur = LEAD * 60 / bpm;
-    v.forEach((id) => {
-      const beam = document.querySelector(`#lanes .lane[data-id="${id}"] .beam`);
-      if (!beam) return;
-      const el = document.createElement('i');
-      el.className = 'note'; el.style.animationDuration = dur + 's';
-      el.addEventListener('animationend', () => el.remove());
-      beam.appendChild(el);
-      setTimeout(() => el.remove(), (dur + 4) * 1000);   // never pile up, even if an animation stalls
-    });
-  }
-  function hitNotes(k) {
-    (noteAt(k) || []).forEach((id) => {
-      const lane = document.querySelector(`#lanes .lane[data-id="${id}"]`);
-      if (lane) { restart(lane.querySelector('.pad'), 'hit'); restart(lane.querySelector('.ltile'), 'hit'); }
-    });
-  }
+  function spawnNotes(k) { (noteAt(k) || []).forEach((id) => spawnLane(id, LEAD * 60 / bpm)); }
+  function hitNotes(k) { (noteAt(k) || []).forEach(hitLane); }
 
   /* ---------- the newer exercises: drawing ---------- */
   function taskLabel(kind) {
@@ -1479,6 +1514,7 @@ details p{margin:6px 0 10px;line-height:1.45}
   function soundOn() { return !!ctx && ctx.state === 'running'; }
 
   function schedule() {
+    chartTick();
     const now = performance.now();
     if (trackState === 'starting') {               // wait for the track, but not for ever
       if (now < nextTime) return;
@@ -1516,7 +1552,7 @@ details p{margin:6px 0 10px;line-height:1.45}
   function onBeat(n, ev) {
     [...$('dots').children].forEach((el, i) => el.classList.toggle('on', i === n % 4));
     if (ev && ev.kind !== view) setView(ev.kind);
-    if (rhythmOn) {
+    if (rhythmOn && !chartOn()) {
       const k = n - COUNT_IN;
       if (k + LEAD >= 0) spawnNotes(k + LEAD);
       if (view === 'rhythm') hitNotes(k);
@@ -1596,7 +1632,7 @@ details p{margin:6px 0 10px;line-height:1.45}
                             : ['digits', 'claps', 'arrows', 'actions', 'colors', 'rings', 'counting', 'rhythm'];
     const tk = cfg.sound === 'own' ? OWN : TRACKS.find((x) => x.id === cfg.sound);
     if (tk && tk.keep) bpm = tk.bpm;                 // a real song keeps its tempo; the speed still sets how often things change
-    rmemo = new Map(); rpats = new Map(); rhythmOn = mode === 'rhythm' || mode === 'mix';
+    rmemo = new Map(); rpats = new Map(); rhythmOn = mode === 'rhythm' || mode === 'mix'; resetChart();
     renderLanes();
     clapPat = null; clapNext = newClap(); inkLast = -1; wordLast = -1; dirLast = ''; memSeq = []; calcQ = null; calcLast = '';
     dq = []; sq = []; fill(dq, 1, max); if (signsN) fill(sq, 0, signsN - 1);
@@ -1732,7 +1768,9 @@ details p{margin:6px 0 10px;line-height:1.45}
       arrows: `Новое направление раз в ${show} с.`,
       memory: `Каждый жест виден ${secs(MEM_PER[f.get('speed')], S.bpm)} с.`,
       colors: `Новое слово раз в ${show} с.`,
-      rhythm: `Огонёк раз в ${secs(RH_GAP[f.get('speed')], S.bpm)} с${f.get('speed') === 'super' ? ', иногда два сразу' : ''}.`,
+      rhythm: tk && tk.chart && CHARTS[tk.chart] && typeof CHARTS[tk.chart] === 'object'
+        ? 'Огоньки идут точно по ударам песни. Уровень задаёт, сколько ударов показывать; скорость здесь не нужна.'
+        : `Огонёк раз в ${secs(RH_GAP[f.get('speed')], S.bpm)} с${f.get('speed') === 'super' ? ', иногда два сразу' : ''}.`,
       mix: `Новая цифра или жест раз в ${show} с, руки меняются ${turn}.`
     }[cfg.mode];
   }
@@ -1764,7 +1802,9 @@ details p{margin:6px 0 10px;line-height:1.45}
       d.songs.forEach((x) => {
         if (!x.bpm || TRACKS.some((t) => t.id === 'song-' + x.id)) return;
         TRACKS.push({ id: 'song-' + x.id, name: x.name || x.id, src: 'songs/' + encodeURIComponent(x.file),
-                      bpm: Number(x.bpm), first: Number(x.start) || 0, start: Number(x.start) || 0, keep: true, school: true });
+                      bpm: Number(x.bpm), first: Number(x.start) || 0, start: Number(x.start) || 0, keep: true, school: true,
+                      chart: x.chart || '', shift: 0 });
+        if (x.chart) loadChart(x.chart);
       });
       renderSoundOpts();
     })
@@ -1776,14 +1816,15 @@ details p{margin:6px 0 10px;line-height:1.45}
   let ownPreview = null, ownTaps = [];
   // Songs whose beat was measured on the file. When one of them is picked as own music, it is recognised
   // by its length and set up at once, without taps. Only numbers are kept here, never the song itself.
-  const KNOWN_SONGS = [{ name: 'Dai Dai', duration: 240.19, bpm: 116, start: 16.747 }];
+  const KNOWN_SONGS = [{ name: 'Dai Dai', duration: 240.19, bpm: 116, start: 16.768, chart: 'daidai' }];
   function recognise() {
     const a = new Audio(OWN.src);
     a.preload = 'metadata';
     a.addEventListener('loadedmetadata', () => {
       const k = KNOWN_SONGS.find((x) => Math.abs(x.duration - a.duration) < 0.6);
       if (!k) return;
-      OWN.bpm = k.bpm; OWN.first = k.start; OWN.start = k.start; OWN.measured = k.name;
+      OWN.bpm = k.bpm; OWN.first = k.start; OWN.start = k.start; OWN.measured = k.name; OWN.chart = k.chart; OWN.shift = 0;
+      loadChart(k.chart);
       ownUi(); saveOwn();
     }, { once: true });
   }
@@ -1804,6 +1845,11 @@ details p{margin:6px 0 10px;line-height:1.45}
     OWN.src = URL.createObjectURL(blob); OWN.blob = blob; OWN.label = label || 'Песня';
     OWN.bpm = saved ? saved.bpm || 0 : 0; OWN.first = saved ? saved.first || 0 : 0;
     OWN.start = saved ? saved.start || 0 : 0; OWN.measured = saved ? saved.measured || '' : '';
+    OWN.chart = ''; OWN.shift = 0;
+    const known = OWN.measured && KNOWN_SONGS.find((x) => x.name === OWN.measured);
+    if (known) {                                   // a song recognised earlier: today's numbers and chart for it
+      OWN.bpm = known.bpm; OWN.first = known.start; OWN.start = known.start; OWN.chart = known.chart; loadChart(known.chart);
+    }
     ownTaps = [];
     if (TRACK === OWN) { if (music) music.pause(); music = null; }
     ownUi();
@@ -1843,7 +1889,7 @@ details p{margin:6px 0 10px;line-height:1.45}
   $('ownTap').addEventListener('click', () => {
     if (!ownPreview || ownPreview.paused) { $('ownPlay').click(); return; }   // the first tap also starts the song
     const b = addTap(ownPreview.currentTime);
-    if (b) { OWN.bpm = b.bpm; OWN.first = b.first; OWN.start = 0; OWN.measured = ''; saveOwn(); }
+    if (b) { OWN.bpm = b.bpm; OWN.first = b.first; OWN.start = 0; OWN.measured = ''; OWN.chart = ''; saveOwn(); }
     ownUi();
   });
   // During the lesson: taps re-catch the beat of the song that is playing, without stopping.
@@ -1856,7 +1902,9 @@ details p{margin:6px 0 10px;line-height:1.45}
     if (TRACK.school || TRACK.measured) b.first = phaseOf(ownTaps, 60 / TRACK.bpm); else { TRACK.bpm = b.bpm; bpm = b.bpm; setBeat(); }
     const len = 60 / TRACK.bpm;
     // the beat nearest to where the song starts, so a loop back to the start stays in step
+    const before = TRACK.first;
     TRACK.first = b.first + Math.round(((TRACK.start || 0) - b.first) / len) * len;
+    TRACK.shift = (TRACK.shift || 0) + (TRACK.first - before);   // the chart's lights move with the beat
     loopBase = count - Math.ceil((music.currentTime - TRACK.first) / len);   // the next beat to schedule falls on the next beat of the song
     if (TRACK === OWN) saveOwn();
   });
@@ -1871,7 +1919,7 @@ details p{margin:6px 0 10px;line-height:1.45}
     try {
       const db = await ownDb();
       db.transaction('kv', 'readwrite').objectStore('kv').put({ blob: OWN.blob, label: OWN.label, bpm: OWN.bpm, first: OWN.first,
-        start: OWN.start || 0, measured: OWN.measured || '' }, 'own');
+        start: OWN.start || 0, measured: OWN.measured || '', chart: OWN.chart || '' }, 'own');
     } catch (e) { /* private window or storage off: the song simply is not remembered */ }
   }
   (async () => {
