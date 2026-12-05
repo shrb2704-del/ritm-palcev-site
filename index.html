@@ -127,6 +127,38 @@ button.card:active{transform:scale(.97)}
 .card .tile svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .card .tile .aa{font:800 17px/1 var(--display);letter-spacing:-.02em}
 .card.wide{grid-column:1 / -1;flex-direction:row;align-items:center}
+/* the way into the dance section: warmer than the exercises, so it reads as its own thing */
+.card.dance{background:linear-gradient(120deg,rgba(255,90,140,.6),rgba(255,160,64,.5));border-color:rgba(255,255,255,.65)}
+button.card.dance:hover{background:linear-gradient(120deg,rgba(255,90,140,.75),rgba(255,160,64,.65))}
+.card.dance .tile{background:linear-gradient(135deg,#FF5A8C,#FFA040);box-shadow:0 6px 18px rgba(255,110,120,.55), inset 0 1px 0 rgba(255,255,255,.45)}
+.card.dance small{display:block;margin-top:2px;font-size:12.5px;color:#fff;opacity:.9}
+.card.dance .go{margin-left:auto;flex:none;width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- dance section: songs with lights that follow their own rhythm; nothing to set up ---------- */
+.dance{
+  background:
+    linear-gradient(180deg, rgba(14,10,46,.72) 0%, rgba(14,10,46,.5) 40%, rgba(10,8,34,.86) 100%),
+    url(img/stage.jpg) center 30%/cover no-repeat, #1A1040;
+}
+.dance-in{
+  position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:clamp(10px,2.4vh,26px);
+  padding-block:clamp(14px,2.6vh,28px);
+  padding-left:max(clamp(16px,4vw,64px),env(safe-area-inset-left,0px));
+  padding-right:max(clamp(16px,4vw,64px),env(safe-area-inset-right,0px));
+}
+.dance-main{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,26px);text-align:center;min-height:0}
+.dance-main h2{margin:0;font:800 clamp(30px,min(4.6vw,7.4vh),68px)/1.05 var(--display);letter-spacing:-.015em;text-shadow:0 6px 30px rgba(10,8,40,.5)}
+.dance-main .lead{max-width:60ch;color:var(--soft)}
+.legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);width:min(720px,100%)}
+.legend .ltile{margin-top:0}
+.songs{display:grid;gap:12px;width:min(720px,100%)}
+.song{display:flex;align-items:center;gap:16px;text-align:left;padding:16px 18px 16px 22px;border-radius:24px}
+.song .sinfo{flex:1;min-width:0}
+.song b{display:block;font:800 clamp(22px,3vh,30px)/1.1 var(--display)}
+.song span{display:block;margin-top:4px;color:var(--soft);font-size:14.5px;line-height:1.35}
+.song .btn{flex:none;min-height:56px;font-size:17px}
+.dnote{margin:0;min-height:1.4em;color:#FFD9A8;font-weight:500}
+
 .card .tile .aa i{font-style:normal;color:#FFD43B}
 .card b{display:block;font-family:var(--display);font-weight:700;font-size:14.5px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
 
@@ -500,6 +532,10 @@ details p{margin:6px 0 10px;line-height:1.45}
   .levels{grid-template-columns:minmax(0,1fr)}
   .row,.speeds,.moves,.hands{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cards{gap:10px}
+  .dance-main{justify-content:flex-start}
+  .dance-main h2{font-size:clamp(26px,8vw,40px)}
+  .legend{gap:6px}
+  .song{flex-direction:column;align-items:stretch;padding:16px}
   /* setup: tighter, and Start stays in view while the settings scroll */
   dialog{padding:18px;border-radius:24px;width:calc(100% - 20px);max-height:calc(100% - 20px)}
   .opt .box{padding:11px 13px}
@@ -583,6 +619,7 @@ details p{margin:6px 0 10px;line-height:1.45}
       <nav>
         <span class="link on" aria-current="page">Главная</span>
         <button class="link" type="button" data-cards>Упражнения</button>
+        <button class="link" type="button" data-dance>Танцы</button>
         <button class="link" type="button" data-how>Как это работает</button>
       </nav>
       <button class="btn primary sm" type="button" data-start>Начать
@@ -606,7 +643,7 @@ details p{margin:6px 0 10px;line-height:1.45}
         </div>
         <div class="trust">
           <span class="faces" aria-hidden="true"><i><img src="img/hand-1.webp" alt=""></i><i><img src="img/hand-3.webp" alt=""></i><i><img src="img/hand-5.webp" alt=""></i><i><img src="img/sign-thumb.webp" alt=""></i></span>
-          <p><b>11 упражнений, 3 уровня, 4 скорости</b><br>Без камеры и входа для детей, 1–3 минуты</p>
+          <p><b>10 упражнений и танцы под песню</b><br>Без камеры и входа для детей, 1–3 минуты</p>
         </div>
       </div>
 
@@ -640,13 +677,34 @@ details p{margin:6px 0 10px;line-height:1.45}
         <button class="card" type="button" data-start="actions">
           <span class="tile"><img src="img/pose-head-belly.webp" alt=""></span><b>Разные действия</b>
         </button>
-        <button class="card" type="button" data-start="rhythm">
-          <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v13M12 3v13M19 3v13"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="12" cy="9" r="1.6"/></svg></span><b>Ритм-игра</b>
-        </button>
-        <button class="card wide" type="button" data-start="mix">
+        <button class="card" type="button" data-start="mix">
           <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.5 4-3M13 10c1-1.5 2-3 4-3h3"/><path d="M17 4l3 3-3 3M17 14l3 3-3 3"/></svg></span><b>Смешанная разминка</b>
         </button>
+        <button class="card wide dance" type="button" data-dance>
+          <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
+          <span><b>Танцевальный тренажёр</b><small>Движения под песню</small></span>
+          <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
       </section>
+    </main>
+  </div>
+</section>
+
+<!-- ================= DANCE ================= -->
+<section class="view dance" id="dance" hidden>
+  <div class="dance-in">
+    <header class="top">
+      <div class="brand"><img src="img/logo.webp" width="228" height="256" alt=""><span><b>Империя Знаний</b><small>Танцевальный тренажёр</small></span></div>
+      <button class="btn sm" type="button" id="danceBack" style="margin-left:auto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Назад
+      </button>
+    </header>
+    <main class="dance-main">
+      <h2>Танцевальный тренажёр</h2>
+      <p class="lead">По дорожкам бегут огоньки в ритме песни. Когда огонёк доходит до круга, делайте движение этой дорожки.</p>
+      <div class="legend" id="danceLegend" aria-hidden="true"></div>
+      <div class="songs" id="danceSongs"></div>
+      <p class="dnote" id="danceNote" role="status"></p>
     </main>
   </div>
 </section>
@@ -665,9 +723,9 @@ details p{margin:6px 0 10px;line-height:1.45}
     <li><b>Право-лево.</b> Рука на экране показывает направление, дети показывают туда же. На сложном уровне красный круг значит «наоборот».</li>
     <li><b>Запомни и повтори.</b> Экран показывает несколько жестов подряд и прячет их. Класс повторяет по памяти, потом сверяется с ответом.</li>
     <li><b>Цвет и слово.</b> Слово написано цветными буквами. Дети называют вслух цвет букв, а не слово: на слове «КРАСНЫЙ» синими буквами правильно сказать «синий».</li>
-    <li><b>Ритм-игра.</b> По цветным дорожкам бегут огоньки. Когда огонёк доходит до круга, класс делает действие этой дорожки: топ, по коленям, по груди, хлоп или щелчок.</li>
+    <li><b>Танцевальный тренажёр.</b> Отдельный раздел без настроек: выбираете песню и нажимаете «Танцевать». По цветным дорожкам бегут огоньки в ритме самой песни. Когда огонёк доходит до круга, класс делает движение этой дорожки: топ, по коленям, хлоп, по груди или щелчок. Если огоньки чуть спешат или опаздывают, поправьте их кнопками «Раньше» и «Позже» на панели.</li>
     <li><b>Своя музыка.</b> В настройке «Музыка» можно выбрать песню с этого устройства, например ту, под которую танцуют в TikTok. Песня никуда не загружается. Включите прослушивание и нажмите «Тап» в такт 4–8 раз, тренажёр поймает её темп. Во время занятия кнопка «Тап» на панели подправит такт.</li>
-    <li><b>Смешанная разминка.</b> Упражнения идут по очереди: цифры, хлопки, жесты, стрелки, движения, цвета, колечки, счёт и ритм-игра.</li>
+    <li><b>Смешанная разминка.</b> Упражнения идут по очереди: цифры, хлопки, жесты, стрелки, движения, цвета, колечки и счёт.</li>
     <li><b>Уровень и скорость.</b> Уровень задаёт, что показывать, а скорость задаёт, как часто это меняется. Любой уровень можно запустить на любой из четырёх скоростей.</li>
   </ul>
   <p class="sub">Камера и вход для детей не нужны. Учитель смотрит на класс и выбирает уровень.</p>
@@ -821,6 +879,10 @@ details p{margin:6px 0 10px;line-height:1.45}
     <output id="bpmVal">100</output>
     <button class="round" type="button" id="bpmUp" aria-label="Быстрее">+</button>
     <button class="btn" type="button" id="tap" hidden>Тап в такт</button>
+    <span class="lab" id="nudgeLab" hidden>Огоньки</span>
+    <button class="btn" type="button" id="nudgeDown" hidden>Раньше</button>
+    <output id="nudgeVal" hidden>0</output>
+    <button class="btn" type="button" id="nudgeUp" hidden>Позже</button>
     <button class="btn" type="button" id="full">На весь экран</button>
     <button class="btn" type="button" id="exit">Выйти</button>
   </div>
@@ -935,16 +997,14 @@ details p{margin:6px 0 10px;line-height:1.45}
   // counting: beats to think, beats with the answer; every cycle but the slow one fits a 16-beat block of the mix
   const CALC_T = { slow: [24, 8], medium: [10, 6], hard: [6, 2], super: [5, 3] };
   const TASK_KINDS = ['claps', 'colors', 'arrows', 'memory', 'counting', 'rhythm'];
-  // rhythm game: the lanes, left to right; a level uses some of them
+  // dance: the lanes, left to right. The usual bar of a song runs across them like a wave.
   const LANES = [
     { id: 'stomp', word: 'топ',    src: 'img/beat-stomp.webp', c: '#FFD43B' },
     { id: 'knees', word: 'колени', src: 'img/beat-knees.webp', c: '#3DDC84' },
-    { id: 'chest', word: 'грудь',  src: 'img/beat-chest.webp', c: '#A78BFA' },
     { id: 'clap',  word: 'хлоп',   src: 'img/beat-clap.webp',  c: '#FF5A6E' },
+    { id: 'chest', word: 'грудь',  src: 'img/beat-chest.webp', c: '#A78BFA' },
     { id: 'snap',  word: 'щёлк',   src: 'img/beat-snap.webp',  c: '#F472B6' }
   ];
-  const LANE_POOL = { easy: ['stomp', 'knees', 'clap'], medium: ['stomp', 'knees', 'chest', 'clap'], hard: ['stomp', 'knees', 'chest', 'clap', 'snap'] };
-  const RH_GAP = { slow: 2, medium: 1, hard: 1, super: 1 };   // beats between lights
   const LEAD = 2;                                             // a light runs this many beats before it lands
 
   const MODES = {
@@ -1011,16 +1071,9 @@ details p{margin:6px 0 10px;line-height:1.45}
                 medium: 'Слово и цвет совпадают через раз',
                 hard: 'Шесть цветов, слово всегда обманывает' }
     },
-    rhythm: {
-      title: 'Ритм-игра', hint: false,
-      sub: 'По цветным дорожкам бегут огоньки. Когда огонёк доходит до круга, класс делает действие этой дорожки. Лучше всего под свою песню.',
-      levels: { easy: 'Три дорожки: топ, колени, хлоп',
-                medium: 'Четыре дорожки: добавляется «по груди»',
-                hard: 'Пять дорожек: добавляется щелчок' }
-    },
     mix: {
       title: 'Смешанная разминка', hint: true,
-      sub: 'Цифры, хлопки, жесты, стрелки, движения, цвета, колечки, счёт и ритм-игра идут по очереди, блоками по несколько секунд.',
+      sub: 'Цифры, хлопки, жесты, стрелки, движения, цвета, колечки и счёт идут по очереди, блоками по несколько секунд.',
       levels: { easy: 'Цифры 1–3 с подсказкой, редкая смена рук',
                 medium: 'Цифры 1–5 с подсказкой, ровная смена рук',
                 hard: 'Повторы без подсказки, неожиданная смена рук' }
@@ -1045,7 +1098,7 @@ details p{margin:6px 0 10px;line-height:1.45}
   let dq = [], sq = [], count = 0, nextTime = 0, total = 0;
   let pq = [], swapPair = null, swapLeft = 0;   // two-hand gestures: queue of [left, right] pairs
   let turned = false, aBeat = 0, nextTurn = 0;
-  let rmemo = new Map(), rpats = new Map(), rhythmOn = false;   // rhythm game: lights per beat, patterns per bar
+  let nudge = 0;                                 // dance: the lights are shown this many ms later (or earlier)
   let clapPat = null, clapNext = null, inkLast = -1, wordLast = -1, dirLast = '', memSeq = [], calcQ = null, calcLast = '';
   let movePool = [0], moveSeg = MOVE_SEG, moveIdx = 0, shownMove = -1;
   // trackState: off (metronome) · starting · on (the track is the clock) · failed (built-in loop instead)
@@ -1059,6 +1112,7 @@ details p{margin:6px 0 10px;line-height:1.45}
       music.preservesPitch = true; music.mozPreservesPitch = true; music.webkitPreservesPitch = true;
       music.addEventListener('ended', () => {      // a long session outlasts the file: start it again
         if (!active || done || trackState !== 'on') return;
+        if (mode === 'rhythm') { finish(); return; }   // a dance never loops its song
         loopBase = count; music.currentTime = TRACK.start || 0; resetChart();
         music.play().catch(trackFail);
       });
@@ -1087,6 +1141,10 @@ details p{margin:6px 0 10px;line-height:1.45}
   function trackFail() {
     if (trackState === 'failed' || trackState === 'off') return;
     trackState = 'failed';
+    if (mode === 'rhythm' && active) {             // a dance cannot go on without its song
+      exit(); renderDance('Песня не запустилась. Попробуйте ещё раз или добавьте её заново.');
+      return;
+    }
     if (music) music.pause();
     wakeSound();
     nextTime = performance.now() + 300;
@@ -1132,7 +1190,7 @@ details p{margin:6px 0 10px;line-height:1.45}
     if (kind === 'arrows') return local % hold ? { kind } : { kind, ...newArrow() };
     if (kind === 'memory') return { kind, ...memAt(local) };
     if (kind === 'counting') return { kind, ...calcAt(local) };
-    if (kind === 'rhythm') return { kind };        // the lights are drawn from noteAt(), see onBeat
+    if (kind === 'rhythm') return { kind };        // dance: the lights come from the song's chart, see chartTick()
     if (kind === 'rings') {
       if (local % hold) return { kind };
       const seq = RING_SEQ[cfg.level], f = seq[Math.floor(local / hold) % seq.length];
@@ -1285,71 +1343,44 @@ details p{margin:6px 0 10px;line-height:1.45}
     }
   }
 
-  // Rhythm game. A bar gets a pattern of four moves, kept for two bars on the calmer speeds, so the class can learn it.
-  function rhythmPattern(id) {
-    if (!rpats.has(id)) {
-      const pool = LANE_POOL[cfg.level], prev = rpats.get('last');
-      let pt;
-      do { pt = [0, 1, 2, 3].map(() => pool[rnd(pool.length)]); }
-      while (new Set(pt).size < 2 || (prev && pt.join() === prev.join()));
-      rpats.set(id, pt); rpats.set('last', pt);
-    }
-    return rpats.get(id);
-  }
-  // The lanes lit on beat k (an array, or null for a beat without a light). Kept, so the light and its landing agree.
-  function noteAt(k) {
-    if (k < 0 || kindAt(k) !== 'rhythm') return null;
-    if (rmemo.has(k)) return rmemo.get(k);
-    const local = mode === 'mix' ? k % SEG : k;
-    let v = null;
-    if (local % RH_GAP[cfg.speed] === 0) {
-      const bars = cfg.speed === 'slow' || cfg.speed === 'medium' ? 2 : 1;
-      const pt = rhythmPattern((mode === 'mix' ? Math.floor(k / SEG) : 0) + ':' + Math.floor(local / (4 * bars)));
-      v = [pt[local % 4]];
-      if (cfg.speed === 'super' && Math.random() < 0.3) {      // the fastest speed sometimes asks for two moves at once
-        const pool = LANE_POOL[cfg.level].filter((x) => x !== v[0]);
-        v.push(pool[rnd(pool.length)]);
-      }
-    }
-    rmemo.set(k, v);
-    return v;
-  }
-  /* Song charts. A chart lists, for each level, the moments (seconds in the song) of its real hits and the lane
-     for each one: kick on the count = stomp, kick between the counts = knees, clap = clap, voice and synths = chest,
-     hi-hats = snap. With a chart the lights follow the song itself, timed by the song's own clock. */
+  /* Dance. A chart is a choreography for one song: for every move, the moment in the song (seconds) and the lane.
+     Moves come one per count, never faster, in phrases that repeat for four bars. The counts were measured on the
+     song's drums; the lights follow the song's own clock, so they land on the beat the class hears.
+     Only times and lanes are kept here, never the song. */
   const CHARTS = {};
   function loadChart(id) {
     if (!id || CHARTS[id]) return;
     CHARTS[id] = 'loading';
-    fetch(`charts/${id}.json`).then((r) => (r.ok ? r.json() : null)).then((c) => { CHARTS[id] = c || null; speedNote(); })
+    // a chart is used only if it is whole: a half-loaded or older file must never start a dance
+    const whole = (c) => c && Array.isArray(c.notes) && c.notes.length && c.bpm > 0 && Number.isFinite(c.start) && Number.isFinite(c.end);
+    fetch(`charts/${id}.json`).then((r) => (r.ok ? r.json() : null)).then((c) => { CHARTS[id] = whole(c) ? c : null; renderDance(); })
       .catch(() => { CHARTS[id] = null; });
   }
   let chartNext = 0, chartHit = 0;                 // the next light to launch and the next one to land
   function chartNotes() {
     const c = TRACK.chart && CHARTS[TRACK.chart];
-    return c && typeof c === 'object' ? c[cfg.level] : null;
+    return c && typeof c === 'object' ? c.notes : null;
   }
-  // the lights follow the song's chart only while the song itself is playing; otherwise they keep the beat
-  function chartOn() { return rhythmOn && cfg.sound !== 'click' && trackState === 'on' && !!chartNotes(); }
+  function chartOn() { return mode === 'rhythm' && trackState === 'on' && !!chartNotes(); }
   function resetChart() { chartNext = 0; chartHit = 0; }
-  // the beat of the lesson that a moment of the song falls on: lights only during the lesson and in rhythm blocks
+  // lights only while the lesson itself runs, not during the count-in or after the end
   function rhythmAt(tt) {
-    const n = loopBase + (tt - TRACK.first) / (60 / TRACK.bpm);
-    const k = Math.floor(n + 0.25) - COUNT_IN;
-    return k >= 0 && k < total && kindAt(k) === 'rhythm';
+    const k = Math.floor(loopBase + (tt - TRACK.first) / (60 / TRACK.bpm) + 0.25) - COUNT_IN;
+    return k >= 0 && k < total;
   }
   function chartTick() {
     if (!chartOn() || !playing || music.paused) return;
-    const notes = chartNotes(), lead = LEAD * 60 / TRACK.bpm, shift = TRACK.shift || 0;
+    const notes = chartNotes(), shift = nudge / 1000;
+    const lead = (CHARTS[TRACK.chart].lead || LEAD) * 60 / TRACK.bpm;   // how long a light takes to come down
     const now = music.currentTime - cfg.offset / 1000;   // a positive screen offset shows everything a little later
     while (chartNext < notes.length && notes[chartNext][0] + shift - lead <= now) {
       const [t, lane] = notes[chartNext++], tt = t + shift;
-      if (tt >= now - 0.05 && rhythmAt(tt)) spawnLane(lane, tt - now);
+      if (tt >= now - 0.05 && rhythmAt(t)) spawnLane(lane, tt - now);
     }
     // the scheduler ticks every 25 ms, so a pad lights up to half a tick early rather than up to a tick late
     while (chartHit < notes.length && notes[chartHit][0] + shift <= now + 0.0125) {
       const [t, lane] = notes[chartHit++], tt = t + shift;
-      if (tt >= now - 0.15 && view === 'rhythm' && rhythmAt(tt)) hitLane(lane);
+      if (tt >= now - 0.15 && rhythmAt(t)) hitLane(lane);
     }
   }
   function spawnLane(id, dur) {
@@ -1365,16 +1396,13 @@ details p{margin:6px 0 10px;line-height:1.45}
     const lane = document.querySelector(`#lanes .lane[data-id="${id}"]`);
     if (lane) { restart(lane.querySelector('.pad'), 'hit'); restart(lane.querySelector('.ltile'), 'hit'); }
   }
-  loadChart('daidai');                             // small: only times and lanes, never the song
+  loadChart('daidai-v4');                          // small: only times and lanes, never the song
 
+  const laneTile = (l) => `<div class="ltile" style="--c:${l.c}"><img src="${l.src}" alt=""><span>${l.word}</span></div>`;
   function renderLanes() {
-    const ids = LANE_POOL[cfg.level];
-    $('lanes').innerHTML = LANES.filter((l) => ids.includes(l.id)).map((l) =>
-      `<div class="lane" data-id="${l.id}" style="--c:${l.c}"><div class="beam"></div><div class="pad"></div>` +
-      `<div class="ltile"><img src="${l.src}" alt=""><span>${l.word}</span></div></div>`).join('');
+    $('lanes').innerHTML = LANES.map((l) =>
+      `<div class="lane" data-id="${l.id}" style="--c:${l.c}"><div class="beam"></div><div class="pad"></div>${laneTile(l)}</div>`).join('');
   }
-  function spawnNotes(k) { (noteAt(k) || []).forEach((id) => spawnLane(id, LEAD * 60 / bpm)); }
-  function hitNotes(k) { (noteAt(k) || []).forEach(hitLane); }
 
   /* ---------- the newer exercises: drawing ---------- */
   function taskLabel(kind) {
@@ -1529,6 +1557,7 @@ details p{margin:6px 0 10px;line-height:1.45}
         if (p > music.duration - 0.05) break;      // the file is ending; 'ended' starts it again
         raw = (p - music.currentTime) / music.playbackRate * 1000;
       } else raw = nextTime - now;
+      if (!Number.isFinite(raw)) break;            // a broken tempo or start must never spin this loop
       if (raw > 150) break;
       const ahead = Math.max(0, raw);
       const delay = Math.max(0, ahead + cfg.offset);
@@ -1552,11 +1581,6 @@ details p{margin:6px 0 10px;line-height:1.45}
   function onBeat(n, ev) {
     [...$('dots').children].forEach((el, i) => el.classList.toggle('on', i === n % 4));
     if (ev && ev.kind !== view) setView(ev.kind);
-    if (rhythmOn && !chartOn()) {
-      const k = n - COUNT_IN;
-      if (k + LEAD >= 0) spawnNotes(k + LEAD);
-      if (view === 'rhythm') hitNotes(k);
-    }
     if (view === 'digits') {
       restart($('ring'), 'go');
       if (ev && ev.digit != null) { showDigit(ev.digit); renderStrip(ev.upcoming, true); }
@@ -1628,12 +1652,11 @@ details p{margin:6px 0 10px;line-height:1.45}
     mode = cfg.mode;
     bpm = S.bpm; hold = S.hold; swap = S.swap;
     max = L.max; repeat = L.repeat; turns = L.turns; signsN = Math.min(L.signs, SIGNS.length);
-    mixKinds = SIGNS.length ? ['digits', 'claps', 'gestures', 'arrows', 'actions', 'colors', 'rings', 'counting', 'rhythm']
-                            : ['digits', 'claps', 'arrows', 'actions', 'colors', 'rings', 'counting', 'rhythm'];
+    mixKinds = SIGNS.length ? ['digits', 'claps', 'gestures', 'arrows', 'actions', 'colors', 'rings', 'counting']
+                            : ['digits', 'claps', 'arrows', 'actions', 'colors', 'rings', 'counting'];
     const tk = cfg.sound === 'own' ? OWN : TRACKS.find((x) => x.id === cfg.sound);
     if (tk && tk.keep) bpm = tk.bpm;                 // a real song keeps its tempo; the speed still sets how often things change
-    rmemo = new Map(); rpats = new Map(); rhythmOn = mode === 'rhythm' || mode === 'mix'; resetChart();
-    renderLanes();
+    resetChart(); renderLanes();
     clapPat = null; clapNext = newClap(); inkLast = -1; wordLast = -1; dirLast = ''; memSeq = []; calcQ = null; calcLast = '';
     dq = []; sq = []; fill(dq, 1, max); if (signsN) fill(sq, 0, signsN - 1);
     pq = []; swapPair = null; swapLeft = 0; if (twoHands()) fillPairs();
@@ -1644,9 +1667,12 @@ details p{margin:6px 0 10px;line-height:1.45}
     moveIdx = movePool[0]; setMove(moveIdx);
     const unit = mode === 'mix' ? SEG * mixKinds.length : 4;   // a mix ends on a whole round of blocks
     total = Math.max(unit, Math.round((cfg.minutes * bpm) / unit) * unit);
+    if (mode === 'rhythm') {                       // a dance lasts as long as its song's chart
+      total = Math.ceil((CHARTS[tk.chart].end - tk.first) * tk.bpm / 60 / 4) * 4 - COUNT_IN;
+    }
 
     const first = kindAt(0);
-    $('home').hidden = true; $('play').hidden = false; $('finish').hidden = true;
+    $('home').hidden = true; $('dance').hidden = true; $('play').hidden = false; $('finish').hidden = true;
     // what the newer exercises show while the class counts in
     $('word').textContent = 'Готовы?'; $('word').style.setProperty('--ink', '#fff');
     $('arrowImg').style.transform = 'none'; $('arrowBox').classList.remove('opp'); $('arrowBox').style.setProperty('--ring', '#5EE7FF');
@@ -1695,6 +1721,7 @@ details p{margin:6px 0 10px;line-height:1.45}
   }
   function finish() {
     stop(); done = true;
+    $('toHome').textContent = mode === 'rhythm' ? 'К песням' : 'На главную';
     $('finish').hidden = false;
     $('hud').classList.add('faded');
     $('again').focus();
@@ -1702,13 +1729,17 @@ details p{margin:6px 0 10px;line-height:1.45}
   function exit() {
     stop();
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    $('play').hidden = true; $('home').hidden = false;
+    $('play').hidden = true;
+    if (mode === 'rhythm') openDance(); else $('home').hidden = false;
   }
 
   function hudUi() {
+    const dance = mode === 'rhythm';
     const own = cfg.sound !== 'click' && !!TRACK.keep;   // a song at its own tempo: no tempo buttons, a tap to re-catch the beat
-    ['tempoLab', 'bpmDown', 'bpmVal', 'bpmUp'].forEach((id) => { $(id).hidden = own; });
-    $('tap').hidden = !own;
+    ['tempoLab', 'bpmDown', 'bpmVal', 'bpmUp'].forEach((id) => { $(id).hidden = own || dance; });
+    $('tap').hidden = !own || dance;
+    ['nudgeLab', 'nudgeDown', 'nudgeVal', 'nudgeUp'].forEach((id) => { $(id).hidden = !dance; });
+    $('nudgeVal').textContent = (nudge > 0 ? '+' : '') + nudge;
     $('pause').textContent = playing ? 'Пауза' : 'Продолжить';
     $('play').classList.toggle('paused', !playing);
     showHud();
@@ -1739,9 +1770,6 @@ details p{margin:6px 0 10px;line-height:1.45}
     $('hintField').hidden = !M.hint;
     $('moveField').hidden = !(m === 'actions' && MOVES.length > 1);
     $('handsField').hidden = !((m === 'gestures' || m === 'mix') && SIGNS.length > 1);
-    const song = TRACKS.find((t) => t.school);
-    if (m === 'rhythm' && song) { $(`sd-${song.id}`).checked = true; $('ownBox').hidden = true; if (!active) useTrack(song.id); }
-    else if (m === 'rhythm' && OWN.src && OWN.bpm) { $('sd-own').checked = true; $('ownBox').hidden = false; if (!active) useTrack('own'); }
     speedNote();
     $('setup').showModal();
   }
@@ -1768,9 +1796,6 @@ details p{margin:6px 0 10px;line-height:1.45}
       arrows: `Новое направление раз в ${show} с.`,
       memory: `Каждый жест виден ${secs(MEM_PER[f.get('speed')], S.bpm)} с.`,
       colors: `Новое слово раз в ${show} с.`,
-      rhythm: tk && tk.chart && CHARTS[tk.chart] && typeof CHARTS[tk.chart] === 'object'
-        ? 'Огоньки идут точно по ударам песни. Уровень задаёт, сколько ударов показывать; скорость здесь не нужна.'
-        : `Огонёк раз в ${secs(RH_GAP[f.get('speed')], S.bpm)} с${f.get('speed') === 'super' ? ', иногда два сразу' : ''}.`,
       mix: `Новая цифра или жест раз в ${show} с, руки меняются ${turn}.`
     }[cfg.mode];
   }
@@ -1803,10 +1828,10 @@ details p{margin:6px 0 10px;line-height:1.45}
         if (!x.bpm || TRACKS.some((t) => t.id === 'song-' + x.id)) return;
         TRACKS.push({ id: 'song-' + x.id, name: x.name || x.id, src: 'songs/' + encodeURIComponent(x.file),
                       bpm: Number(x.bpm), first: Number(x.start) || 0, start: Number(x.start) || 0, keep: true, school: true,
-                      chart: x.chart || '', shift: 0 });
+                      chart: x.chart || '' });
         if (x.chart) loadChart(x.chart);
       });
-      renderSoundOpts();
+      renderSoundOpts(); renderDance();
     })
     .catch(() => {});
 
@@ -1816,18 +1841,67 @@ details p{margin:6px 0 10px;line-height:1.45}
   let ownPreview = null, ownTaps = [];
   // Songs whose beat was measured on the file. When one of them is picked as own music, it is recognised
   // by its length and set up at once, without taps. Only numbers are kept here, never the song itself.
-  const KNOWN_SONGS = [{ name: 'Dai Dai', duration: 240.19, bpm: 116, start: 16.768, chart: 'daidai' }];
+  const KNOWN_SONGS = [{ name: 'Dai Dai', duration: 240.19, bpm: 116, start: 16.768, chart: 'daidai-v4' }];
   function recognise() {
     const a = new Audio(OWN.src);
     a.preload = 'metadata';
     a.addEventListener('loadedmetadata', () => {
       const k = KNOWN_SONGS.find((x) => Math.abs(x.duration - a.duration) < 0.6);
-      if (!k) return;
-      OWN.bpm = k.bpm; OWN.first = k.start; OWN.start = k.start; OWN.measured = k.name; OWN.chart = k.chart; OWN.shift = 0;
+      if (!k) {
+        if (!$('dance').hidden) renderDance('Это другой файл: по длине он не совпадает с песней. Нужна полная версия, 4 минуты ровно.');
+        return;
+      }
+      OWN.bpm = k.bpm; OWN.first = k.start; OWN.start = k.start; OWN.measured = k.name; OWN.chart = k.chart;
       loadChart(k.chart);
       ownUi(); saveOwn();
+      renderDance(`Песня «${k.name}» добавлена. Это устройство её запомнит.`);
     }, { once: true });
+    a.addEventListener('error', () => { if (!$('dance').hidden) renderDance('Этот файл не открывается как музыка.'); }, { once: true });
   }
+
+  /* ---------- dance section ---------- */
+  // where a song can be played from: the school's server, or a file kept on this device
+  function danceSource(k) {
+    return TRACKS.find((x) => x.school && x.chart === k.chart) || (OWN.src && OWN.measured === k.name ? OWN : null);
+  }
+  function renderDance(msg) {
+    if (!$('danceLegend').children.length) $('danceLegend').innerHTML = LANES.map(laneTile).join('');
+    $('danceSongs').innerHTML = KNOWN_SONGS.map((k, i) => {
+      const c = CHARTS[k.chart], ready = c && typeof c === 'object', src = danceSource(k);
+      const len = `${Math.floor(k.duration / 60)}:${String(Math.round(k.duration % 60)).padStart(2, '0')}`;
+      return `<article class="song glass"><div class="sinfo"><b>${k.name}</b><span>${
+        src ? `${len} · огоньки идут по ударам песни` : 'Песни ещё нет на этом устройстве. Добавьте её файл один раз, и оно её запомнит.'}</span></div>${
+        src ? `<button class="btn primary" type="button" data-play="${i}"${ready ? '' : ' disabled'}>Танцевать <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`
+            : `<button class="btn primary" type="button" data-add="${i}">Добавить песню</button>`}</article>`;
+    }).join('');
+    if (msg !== undefined) $('danceNote').textContent = msg;
+  }
+  function openDance() { $('home').hidden = true; $('dance').hidden = false; renderDance(''); }
+  function startDance(k) {
+    const c = CHARTS[k.chart], tk = danceSource(k);
+    if (!tk || !c || typeof c !== 'object') return;
+    tk.bpm = c.bpm; tk.keep = true; tk.chart = k.chart;
+    tk.first = tk.start = c.start - COUNT_IN * 60 / c.bpm;   // the count-in runs over the end of the song's intro
+    try { nudge = Number(localStorage.getItem('ritm-nudge-' + k.chart)) || 0; } catch (e) { nudge = 0; }
+    cfg.mode = 'rhythm'; cfg.sound = tk.id;
+    start();
+  }
+  document.querySelectorAll('[data-dance]').forEach((b) => b.addEventListener('click', openDance));
+  $('danceBack').addEventListener('click', () => { $('dance').hidden = true; $('home').hidden = false; });
+  $('danceSongs').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.play) startDance(KNOWN_SONGS[b.dataset.play]);
+    if (b.dataset.add) { $('danceNote').textContent = ''; $('ownFile').value = ''; $('ownFile').click(); }
+  });
+  // The lights a little earlier or later, for speakers and boards that delay the sound or the picture. Kept per song.
+  function setNudge(v) {
+    nudge = Math.max(-400, Math.min(400, v));
+    try { localStorage.setItem('ritm-nudge-' + TRACK.chart, nudge); } catch (e) { /* not remembered */ }
+    showHud(); $('nudgeVal').textContent = (nudge > 0 ? '+' : '') + nudge;
+  }
+  $('nudgeDown').addEventListener('click', () => setNudge(nudge - 20));
+  $('nudgeUp').addEventListener('click', () => setNudge(nudge + 20));
   function ownUi() {
     $('ownName').textContent = OWN.label || 'Песня не выбрана';
     $('ownPlay').disabled = $('ownTap').disabled = !OWN.src;
@@ -1845,7 +1919,7 @@ details p{margin:6px 0 10px;line-height:1.45}
     OWN.src = URL.createObjectURL(blob); OWN.blob = blob; OWN.label = label || 'Песня';
     OWN.bpm = saved ? saved.bpm || 0 : 0; OWN.first = saved ? saved.first || 0 : 0;
     OWN.start = saved ? saved.start || 0 : 0; OWN.measured = saved ? saved.measured || '' : '';
-    OWN.chart = ''; OWN.shift = 0;
+    OWN.chart = '';
     const known = OWN.measured && KNOWN_SONGS.find((x) => x.name === OWN.measured);
     if (known) {                                   // a song recognised earlier: today's numbers and chart for it
       OWN.bpm = known.bpm; OWN.first = known.start; OWN.start = known.start; OWN.chart = known.chart; loadChart(known.chart);
@@ -1902,9 +1976,7 @@ details p{margin:6px 0 10px;line-height:1.45}
     if (TRACK.school || TRACK.measured) b.first = phaseOf(ownTaps, 60 / TRACK.bpm); else { TRACK.bpm = b.bpm; bpm = b.bpm; setBeat(); }
     const len = 60 / TRACK.bpm;
     // the beat nearest to where the song starts, so a loop back to the start stays in step
-    const before = TRACK.first;
     TRACK.first = b.first + Math.round(((TRACK.start || 0) - b.first) / len) * len;
-    TRACK.shift = (TRACK.shift || 0) + (TRACK.first - before);   // the chart's lights move with the beat
     loopBase = count - Math.ceil((music.currentTime - TRACK.first) / len);   // the next beat to schedule falls on the next beat of the song
     if (TRACK === OWN) saveOwn();
   });
